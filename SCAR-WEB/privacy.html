@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#111319">
+  <meta name="color-scheme" content="dark">
+  <title>Política de Privacidad — SCAR // Julius_Bot</title>
+  <meta name="description"
+    content="Política de Privacidad (Privacy Policy) oficial de SCAR Web y la aplicación de Discord Julius_Bot para gestión de clanes, salas y torneos de Call of Duty: Mobile.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
+    rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#111319",
+            "surface-container-lowest": "#0c0e14",
+            "surface-container-low": "#191b22",
+            "surface-container": "#1e1f26",
+            "surface-container-high": "#282a30",
+            "on-surface": "#e2e2eb",
+            "on-surface-variant": "#d5c4ab",
+            "outline": "#9e8f78",
+            "primary": "#ffdca1",
+            "primary-container": "#ffb800",
+            "tertiary": "#6cf9bb",
+            "background": "#111319"
+          },
+          fontFamily: {
+            "headline": ["Chakra Petch", "sans-serif"],
+            "body": ["Plus Jakarta Sans", "sans-serif"],
+            "mono": ["Rajdhani", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html,
+    body {
+      background-color: #111319;
+      color: #e2e2eb;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .tactical-mesh-bg {
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(255, 184, 0, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(108, 249, 187, 0.05) 0%, transparent 40%),
+        linear-gradient(180deg, #111319 0%, #0c0e14 100%);
+    }
+  </style>
+</head>
+
+<body class="tactical-mesh-bg min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-black">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-surface-container-lowest/90 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group" title="Volver al Portal SCAR">
+        <img src="assets/scar_logo.png" alt="SCAR Logo" class="h-8 sm:h-9 w-auto object-contain">
+        <span class="hidden sm:inline font-headline text-xs uppercase tracking-widest text-on-surface-variant group-hover:text-primary transition-colors">
+          Portal Táctico
+        </span>
+      </a>
+
+      <nav aria-label="Navegación legal" class="flex items-center gap-2 sm:gap-3">
+        <a href="terms.html"
+          class="px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high border border-white/10 text-on-surface-variant hover:text-on-surface font-headline text-xs uppercase font-bold tracking-wider transition-colors">
+          Condiciones
+        </a>
+        <a href="privacy.html" aria-current="page"
+          class="px-3 py-1.5 rounded bg-primary/15 border border-primary/40 text-primary font-headline text-xs uppercase font-bold tracking-wider">
+          Privacidad
+        </a>
+        <a href="index.html"
+          class="px-3 py-1.5 rounded bg-primary hover:bg-primary-container text-black font-headline text-xs uppercase font-bold tracking-wider transition-colors flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+          <span class="hidden sm:inline">Ir al Portal</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <div class="mb-8 pb-6 border-b border-white/10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary/10 border border-tertiary/30 text-tertiary font-mono text-xs uppercase tracking-widest mb-4">
+        <span class="material-symbols-outlined text-[15px]">shield_lock</span>
+        <span>PRIVACIDAD DE DATOS // PRIVACY POLICY</span>
+      </div>
+      <h1 class="font-headline text-3xl sm:text-4xl font-bold uppercase tracking-tight text-white">
+        Política de Privacidad
+      </h1>
+      <p class="mt-2 text-sm text-on-surface-variant">
+        Describe cómo <strong class="text-white">SCAR</strong> y la aplicación de Discord
+        <strong class="text-white">Julius_Bot</strong> recopilan, procesan, protegen y eliminan los datos de los
+        usuarios.
+      </p>
+      <div class="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-outline uppercase tracking-wider">
+        <span>Última actualización: 2 de diciembre de 2026</span>
+        <span>•</span>
+        <span>Versión: 1.0</span>
+      </div>
+    </div>
+
+    <!-- Summary Card -->
+    <section class="mb-8 p-5 rounded-xl bg-surface-container-low border border-tertiary/25">
+      <h2 class="font-headline text-sm uppercase tracking-wider text-tertiary font-bold mb-2 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">verified_user</span>
+        Compromiso de Privacidad
+      </h2>
+      <p class="text-sm text-on-surface-variant leading-relaxed">
+        Solo recopilamos los datos estrictamente necesarios para operar las funciones de gestión de clanes, salas,
+        postulaciones y tablas de puntuación en Discord y en el portal SCAR. <strong class="text-on-surface">No vendemos,
+          alquilamos ni comercializamos datos personales</strong> con terceros ni leemos mensajes privados fuera de las
+        interacciones explícitas con nuestros comandos y botones.
+      </p>
+    </section>
+
+    <div class="space-y-8 text-sm sm:text-[15px] text-on-surface/90 leading-relaxed">
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          1. Datos que Recopilamos
+        </h2>
+        <p>Dependiendo de cómo utilices Julius_Bot y el portal SCAR, podemos procesar las siguientes categorías de información:</p>
+        <ul class="list-disc pl-5 space-y-2 text-on-surface-variant">
+          <li>
+            <strong class="text-on-surface">Identificadores y perfil básico de Discord:</strong> ID de usuario de Discord,
+            nombre de usuario, avatar (cuando inicias sesión mediante Discord OAuth2), ID del servidor
+            (<code class="px-1 py-0.5 rounded bg-surface-container-lowest text-primary font-mono text-xs">guild_id</code>),
+            ID de canal y roles relevantes únicamente cuando ejecutas un comando slash o interactúas con un componente
+            del bot.
+          </li>
+          <li>
+            <strong class="text-on-surface">Correo electrónico vía Discord OAuth2 (solo autenticación técnica):</strong>
+            nuestro proveedor de autenticación web (Supabase Auth) solicita de forma técnica el permiso
+            <code class="px-1 py-0.5 rounded bg-surface-container-lowest text-primary font-mono text-xs">email</code>
+            junto con <code class="px-1 py-0.5 rounded bg-surface-container-lowest text-primary font-mono text-xs">identify</code>
+            únicamente para crear y validar tu sesión de acceso. SCAR <strong class="text-on-surface">no utiliza</strong>
+            tu correo electrónico para enviar correos promocionales, boletines, perfilado ni lo comparte con terceros;
+            nuestra lógica de clanes solo consulta tu ID de usuario de Discord y tu servidor.
+          </li>
+          <li>
+            <strong class="text-on-surface">Datos competitivos y de juego (Call of Duty: Mobile):</strong> alias/IGN, UID
+            del juego, rango, nivel, pertenencia a clan/escuadra, historial de posiciones, bajas (kills), puntuaciones,
+            intentos de postulación y códigos de acceso web asociados a tu perfil.
+          </li>
+          <li>
+            <strong class="text-on-surface">Imágenes y capturas enviadas voluntariamente:</strong> capturas de pantalla
+            de perfil o marcadores de partida adjuntadas en comandos como
+            <code class="px-1 py-0.5 rounded bg-surface-container-lowest text-primary font-mono text-xs">/postular</code>,
+            <code class="px-1 py-0.5 rounded bg-surface-container-lowest text-primary font-mono text-xs">/clan registrar</code> o
+            <code class="px-1 py-0.5 rounded bg-surface-container-lowest text-primary font-mono text-xs">/registrar_puntos</code>,
+            así como logotipos de clanes o salas para generar flyers de resultados.
+          </li>
+          <li>
+            <strong class="text-on-surface">Almacenamiento local del navegador (LocalStorage):</strong> en el portal web
+            SCAR guardamos localmente preferencias de sesión (como mantener la sesión activa, tokens de autenticación
+            OAuth2, salas guardadas y última vista) para recordar tu acceso cuando así lo eliges.
+          </li>
+        </ul>
+      </section>
+
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          2. Cómo Usamos los Datos
+        </h2>
+        <p>Utilizamos la información recopilada exclusivamente para:</p>
+        <ul class="list-disc pl-5 space-y-1.5 text-on-surface-variant">
+          <li>Autenticar tu identidad mediante Discord OAuth2 o código web personal y conectarte con tu clan o sala.</li>
+          <li>Calcular puntos, elaborar rankings por ciclo, generar tablas de posiciones y componer flyers de podio.</li>
+          <li>Validar postulaciones de reclutamiento, prevenir spam/abuso y aplicar límites diarios por usuario o servidor.</li>
+          <li>
+            Enviar una notificación puntual por Mensaje Directo (MD) en Discord únicamente como respuesta transaccional
+            al usuario que envió una solicitud mediante
+            <code class="px-1 py-0.5 rounded bg-surface-container-lowest text-primary font-mono text-xs">/postular</code>
+            para informarle si fue aceptado o rechazado (puedes desactivar los MD de servidores en cualquier momento
+            desde los ajustes de privacidad de Discord).
+          </li>
+          <li>Mantener registros de auditoría operativa dentro de cada clan o torneo configurado por sus administradores.</li>
+        </ul>
+      </section>
+
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          3. Procesamiento Automatizado (OCR / IA) y Terceros
+        </h2>
+        <p>
+          Para extraer estadísticas de marcadores y verificar capturas de perfil de Call of Duty: Mobile, la función de
+          visión artificial (<strong class="text-white">Google Gemini Vision API</strong>) recibe
+          <strong class="text-white">únicamente las imágenes</strong> enviadas voluntariamente por el usuario como
+          archivo adjunto en comandos OCR (como <code class="px-1 py-0.5 rounded bg-surface-container-lowest text-primary font-mono text-xs">/postular</code>,
+          <code class="px-1 py-0.5 rounded bg-surface-container-lowest text-primary font-mono text-xs">/clan registrar</code> o
+          <code class="px-1 py-0.5 rounded bg-surface-container-lowest text-primary font-mono text-xs">/registrar_puntos</code>)
+          para extraer en tiempo real datos de juego (UID, rango, nivel, bajas y posición).
+        </p>
+        <p>
+          <strong class="text-white">Prohibición de lectura de chat y entrenamiento de IA:</strong> Julius_Bot opera
+          exclusivamente mediante Discord Interactions (comandos y botones); <strong class="text-on-surface">no lee ni
+            accede al historial o contenido de mensajes de texto de los servidores</strong> y <strong
+            class="text-on-surface">no utiliza contenido de mensajes ni datos obtenidos de las API de Discord para
+            entrenar modelos propios de inteligencia artificial o aprendizaje automático</strong>. El análisis de imágenes
+          se rige por los términos de la API de Google Gemini; por ello recomendamos no incluir información personal ajena
+          a la captura del juego al adjuntar imágenes.
+        </p>
+        <p>Además, el servicio se apoya en los siguientes proveedores de infraestructura:</p>
+        <ul class="list-disc pl-5 space-y-1.5 text-on-surface-variant">
+          <li><strong class="text-on-surface">Discord Inc.:</strong> recepción de interacciones, comandos y autenticación OAuth2.</li>
+          <li><strong class="text-on-surface">Supabase / PostgreSQL:</strong> almacenamiento estructurado de estadísticas, salas, configuraciones y autenticación web.</li>
+          <li><strong class="text-on-surface">Google Gemini API:</strong> extracción OCR de capturas enviadas en comandos específicos.</li>
+          <li><strong class="text-on-surface">Alojamiento Web Estático:</strong> entrega de las páginas del portal SCAR mediante HTTPS.</li>
+        </ul>
+        <p class="text-on-surface-variant">
+          No vendemos datos a corredores de datos, redes publicitarias ni terceros no relacionados con la prestación técnica
+          del servicio.
+        </p>
+      </section>
+
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          4. Almacenamiento, Seguridad y Retención
+        </h2>
+        <p>
+          Todas las comunicaciones entre el portal web, Discord, los workflows de automatización y la base de datos se
+          realizan mediante conexiones cifradas (<strong class="text-white">HTTPS / TLS</strong>). En la base de datos se
+          aplican controles de acceso y funciones RPC específicas para proteger la integridad de los registros.
+        </p>
+        <p>
+          Conservamos los registros de clan, partidas y vinculaciones mientras el servidor o torneo utilice el servicio
+          o hasta que se solicite su eliminación. Si un administrador retira el bot de su servidor o un usuario revoca el
+          acceso OAuth2 desde su cuenta de Discord, puede solicitar igualmente la eliminación completa de los registros
+          históricos vinculados a su servidor o ID de usuario. Los registros de intentos o auditoría se conservan
+          únicamente durante el tiempo necesario para control anti-abuso, resolución de disputas e historial competitivo.
+        </p>
+      </section>
+
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          5. Derechos del Usuario y Eliminación de Datos
+        </h2>
+        <p>En cualquier momento puedes ejercer tus derechos respecto a los datos asociados a tu cuenta de Discord:</p>
+        <ul class="list-disc pl-5 space-y-1.5 text-on-surface-variant">
+          <li><strong class="text-on-surface">Acceso y rectificación:</strong> consultar o actualizar tu alias/UID mediante los administradores de tu clan o escribiéndonos.</li>
+          <li><strong class="text-on-surface">Cierre de sesión local:</strong> cerrar sesión en el portal SCAR elimina inmediatamente los tokens y preferencias almacenados en tu navegador.</li>
+          <li>
+            <strong class="text-on-surface">Eliminación de datos:</strong> puedes solicitar la desvinculación y borrado de
+            tu ID de Discord, código web y datos personales asociados enviando un correo a
+            <a href="mailto:juliusnovachrono687@gmail.com"
+              class="text-primary underline underline-offset-4 hover:text-primary-container">juliusnovachrono687@gmail.com</a>
+            indicando tu ID de usuario de Discord y el servidor correspondiente. Atenderemos tu solicitud en un plazo
+            razonable (máximo 30 días).
+          </li>
+        </ul>
+      </section>
+
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          6. Privacidad de Menores
+        </h2>
+        <p>
+          SCAR y Julius_Bot no están dirigidos a menores de 13 años (o la edad mínima de consentimiento digital vigente en
+          su jurisdicción según las políticas de Discord). No recopilamos conscientemente información de menores que no
+          cumplan con la edad mínima exigida por Discord. Si detectas que un menor ha proporcionado datos sin la debida
+          autorización, contáctanos para proceder a su eliminación inmediata.
+        </p>
+      </section>
+
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          7. Cambios en esta Política y Contacto
+        </h2>
+        <p>
+          Podemos actualizar esta Política de Privacidad para reflejar mejoras técnicas o cambios normativos. Cualquier
+          modificación entrará en vigor desde su publicación en esta página con la fecha de actualización revisada.
+        </p>
+        <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-3 text-sm">
+          <div class="px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-white/10">
+            <span class="text-outline uppercase font-mono text-xs block">Contacto de Privacidad</span>
+            <a href="mailto:juliusnovachrono687@gmail.com"
+              class="text-primary font-semibold hover:underline">juliusnovachrono687@gmail.com</a>
+          </div>
+          <div class="px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-white/10">
+            <span class="text-outline uppercase font-mono text-xs block">Documento Relacionado</span>
+            <a href="terms.html" class="text-primary font-semibold hover:underline">Ver Condiciones del Servicio →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-surface-container-lowest py-6">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant">
+      <div class="flex items-center gap-3">
+        <img src="assets/scar_logo.png" alt="SCAR" class="h-7 w-auto object-contain">
+        <span>SCAR // Julius_Bot — Score Calculation &amp; Analytics Records</span>
+      </div>
+      <div class="flex items-center gap-4 font-headline uppercase tracking-wider">
+        <a href="index.html" class="hover:text-primary transition-colors">Portal</a>
+        <a href="terms.html" class="hover:text-primary transition-colors">Condiciones del Servicio</a>
+        <a href="privacy.html" class="text-primary">Política de Privacidad</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

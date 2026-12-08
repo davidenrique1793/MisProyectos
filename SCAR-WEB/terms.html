@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#111319">
+  <meta name="color-scheme" content="dark">
+  <title>Condiciones del Servicio — SCAR // Julius_Bot</title>
+  <meta name="description"
+    content="Condiciones del Servicio (Terms of Service) oficiales de SCAR Web y la aplicación de Discord Julius_Bot para gestión de clanes, salas y torneos de Call of Duty: Mobile.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
+    rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#111319",
+            "surface-container-lowest": "#0c0e14",
+            "surface-container-low": "#191b22",
+            "surface-container": "#1e1f26",
+            "surface-container-high": "#282a30",
+            "on-surface": "#e2e2eb",
+            "on-surface-variant": "#d5c4ab",
+            "outline": "#9e8f78",
+            "primary": "#ffdca1",
+            "primary-container": "#ffb800",
+            "tertiary": "#6cf9bb",
+            "background": "#111319"
+          },
+          fontFamily: {
+            "headline": ["Chakra Petch", "sans-serif"],
+            "body": ["Plus Jakarta Sans", "sans-serif"],
+            "mono": ["Rajdhani", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html,
+    body {
+      background-color: #111319;
+      color: #e2e2eb;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .tactical-mesh-bg {
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(255, 184, 0, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(108, 249, 187, 0.05) 0%, transparent 40%),
+        linear-gradient(180deg, #111319 0%, #0c0e14 100%);
+    }
+  </style>
+</head>
+
+<body class="tactical-mesh-bg min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-black">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-surface-container-lowest/90 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group" title="Volver al Portal SCAR">
+        <img src="assets/scar_logo.png" alt="SCAR Logo" class="h-8 sm:h-9 w-auto object-contain">
+        <span class="hidden sm:inline font-headline text-xs uppercase tracking-widest text-on-surface-variant group-hover:text-primary transition-colors">
+          Portal Táctico
+        </span>
+      </a>
+
+      <nav aria-label="Navegación legal" class="flex items-center gap-2 sm:gap-3">
+        <a href="terms.html" aria-current="page"
+          class="px-3 py-1.5 rounded bg-primary/15 border border-primary/40 text-primary font-headline text-xs uppercase font-bold tracking-wider">
+          Condiciones
+        </a>
+        <a href="privacy.html"
+          class="px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high border border-white/10 text-on-surface-variant hover:text-on-surface font-headline text-xs uppercase font-bold tracking-wider transition-colors">
+          Privacidad
+        </a>
+        <a href="index.html"
+          class="px-3 py-1.5 rounded bg-primary hover:bg-primary-container text-black font-headline text-xs uppercase font-bold tracking-wider transition-colors flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+          <span class="hidden sm:inline">Ir al Portal</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <div class="mb-8 pb-6 border-b border-white/10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary font-mono text-xs uppercase tracking-widest mb-4">
+        <span class="material-symbols-outlined text-[15px]">gavel</span>
+        <span>DOCUMENTO LEGAL // TERMS OF SERVICE</span>
+      </div>
+      <h1 class="font-headline text-3xl sm:text-4xl font-bold uppercase tracking-tight text-white">
+        Condiciones del Servicio
+      </h1>
+      <p class="mt-2 text-sm text-on-surface-variant">
+        Aplicable al portal web <strong class="text-white">SCAR</strong> y a la aplicación / bot de Discord
+        <strong class="text-white">Julius_Bot</strong>.
+      </p>
+      <div class="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-outline uppercase tracking-wider">
+        <span>Última actualización: 2 de diciembre de 2026</span>
+        <span>•</span>
+        <span>Versión: 1.0</span>
+      </div>
+    </div>
+
+    <!-- Summary Card -->
+    <section class="mb-8 p-5 rounded-xl bg-surface-container-low border border-primary/25">
+      <h2 class="font-headline text-sm uppercase tracking-wider text-primary font-bold mb-2 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">info</span>
+        Resumen Ejecutivo
+      </h2>
+      <p class="text-sm text-on-surface-variant leading-relaxed">
+        Al invitar, configurar o utilizar <strong class="text-on-surface">Julius_Bot</strong> en Discord o acceder al
+        portal web <strong class="text-on-surface">SCAR</strong>, aceptas estas Condiciones del Servicio y te
+        comprometes a cumplir las Condiciones del Servicio y Directrices de la Comunidad de Discord. SCAR es una
+        herramienta independiente para comunidades de Call of Duty: Mobile y no está afiliada ni respaldada por
+        Activision ni por Discord Inc.
+      </p>
+    </section>
+
+    <div class="space-y-8 text-sm sm:text-[15px] text-on-surface/90 leading-relaxed">
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          1. Aceptación de las Condiciones
+        </h2>
+        <p>
+          El acceso y uso de la aplicación de Discord <strong class="text-white">Julius_Bot</strong> (incluidos sus
+          comandos slash, menús interactivos y automatizaciones) y del sitio web <strong class="text-white">SCAR</strong>
+          están sujetos a la aceptación plena de estas Condiciones del Servicio. Si no estás de acuerdo con alguna parte
+          de estos términos, debes abstenerte de utilizar el bot y el portal web.
+        </p>
+        <p>
+          Asimismo, todo uso dentro de la plataforma Discord se rige por las
+          <a href="https://discord.com/terms" target="_blank" rel="noopener noreferrer"
+            class="text-primary underline underline-offset-4 hover:text-primary-container">Condiciones del Servicio de
+            Discord</a>
+          y sus Directrices de la Comunidad.
+        </p>
+      </section>
+
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          2. Descripción del Servicio y Descargo de Afiliación
+        </h2>
+        <p>
+          <strong class="text-white">SCAR / Julius_Bot</strong> proporciona herramientas de organización para clanes,
+          torneos y salas competitivas, incluyendo:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5 text-on-surface-variant">
+          <li>Registro y seguimiento de salas, partidas, posiciones y bajas (kills).</li>
+          <li>Lectura automatizada (OCR) de capturas de perfil y marcadores de partida para agilizar el registro.</li>
+          <li>Gestión de postulaciones (tryouts), vinculación de alias/UID y generación de códigos de acceso web.</li>
+          <li>Visualización pública o privada de clasificaciones, podios, estadísticas de clan y flyers informativos.</li>
+        </ul>
+        <p class="text-on-surface-variant">
+          SCAR y Julius_Bot son proyectos comunitarios independientes. <strong class="text-on-surface">Call of Duty:
+            Mobile</strong> y todas las marcas relacionadas pertenecen a Activision Publishing, Inc.;
+          <strong class="text-on-surface">Discord</strong> pertenece a Discord Inc. No existe relación comercial,
+          patrocinio ni afiliación oficial con dichas empresas.
+        </p>
+      </section>
+
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          3. Elegibilidad y Acceso de Cuentas
+        </h2>
+        <p>
+          Para utilizar Julius_Bot o iniciar sesión con Discord OAuth2 en el portal SCAR debes tener al menos la edad
+          mínima requerida por Discord en tu país de residencia (generalmente 13 años o más) y contar con una cuenta de
+          Discord válida.
+        </p>
+        <p>
+          Eres responsable de mantener la confidencialidad de tu código personal de acceso web generado mediante comandos
+          como <code class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-primary font-mono text-xs">/micodigo</code>
+          y de cualquier acción realizada desde tu cuenta de Discord vinculada.
+        </p>
+      </section>
+
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          4. Uso Aceptable y Conducta Prohibida
+        </h2>
+        <p>Al utilizar el servicio te comprometes a NO realizar ninguna de las siguientes acciones:</p>
+        <ul class="list-disc pl-5 space-y-1.5 text-on-surface-variant">
+          <li>
+            Subir capturas falsas, alteradas, duplicadas, contenido ilegal, NSFW, spam o imágenes ajenas a Call of Duty:
+            Mobile con el fin de manipular clasificaciones o consumir cuotas de procesamiento OCR.
+          </li>
+          <li>
+            Intentar eludir límites diarios, bloqueos de seguridad, restricciones de roles o controles de acceso de
+            servidores y salas.
+          </li>
+          <li>
+            Ejecutar ataques automatizados, scraping abusivo, ingeniería inversa sobre endpoints no públicos o
+            sobrecargar la infraestructura de webhooks, base de datos o APIs conectadas.
+          </li>
+          <li>
+            Suplantar la identidad de otros jugadores, administradores de clan o miembros del equipo desarrollador.
+          </li>
+        </ul>
+      </section>
+
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          5. Límites Operativos y Disponibilidad del Servicio
+        </h2>
+        <p>
+          Determinadas funciones automatizadas (como escaneos OCR de partidas o intentos diarios de postulación) están
+          sujetas a límites operativos y cuotas por servidor o usuario para garantizar la estabilidad del servicio.
+        </p>
+        <p>
+          El servicio se ofrece <strong class="text-white">"tal cual" (as-is)</strong> y <strong class="text-white">"según
+            disponibilidad"</strong>. Podemos modificar, pausar o discontinuar funcionalidades, ajustar límites diarios o
+          realizar mantenimientos sin previo aviso cuando sea necesario por razones técnicas o de seguridad.
+        </p>
+      </section>
+
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          6. Contenido de Usuario y Propiedad Intelectual
+        </h2>
+        <p>
+          Los administradores de servidores y jugadores conservan los derechos sobre las imágenes, logos de clan y
+          capturas que suban voluntariamente a través de Discord. Al enviarlas mediante los comandos del bot, nos
+          otorgas una licencia limitada, no exclusiva y revocable para procesarlas técnicamente (por ejemplo, análisis
+          OCR o composición de flyers de resultados) y mostrar los datos resultantes dentro del servidor y portal web
+          correspondiente.
+        </p>
+        <p>
+          El diseño, código fuente, marca visual de SCAR y estructura del portal pertenecen a sus respectivos
+          desarrolladores y no pueden reproducirse sin autorización.
+        </p>
+      </section>
+
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          7. Suspensión y Terminación
+        </h2>
+        <p>
+          Nos reservamos el derecho de restringir, suspender o revocar el acceso a Julius_Bot o al portal web SCAR a
+          cualquier usuario o servidor de Discord que infrinja estas Condiciones, abuse de las cuotas de OCR o realice
+          actividades perjudiciales para la comunidad o infraestructura.
+        </p>
+        <p>
+          Los propietarios de servidores de Discord pueden dejar de usar el servicio en cualquier momento expulsando al
+          bot de su servidor, y cualquier usuario puede solicitar la desvinculación o eliminación de sus datos conforme a
+          nuestra <a href="privacy.html" class="text-primary underline underline-offset-4 hover:text-primary-container">Política de Privacidad</a>.
+        </p>
+      </section>
+
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          8. Limitación de Responsabilidad
+        </h2>
+        <p>
+          En la máxima medida permitida por la ley aplicable, los desarrolladores de SCAR / Julius_Bot no serán
+          responsables por daños indirectos, pérdida de datos, interrupciones de servicios de terceros (Discord,
+          proveedores de alojamiento, bases de datos o APIs de reconocimiento) ni por disputas internas de torneos o
+          clanes administrados por terceros servidores.
+        </p>
+      </section>
+
+      <section class="p-6 rounded-xl bg-surface-container border border-white/10 space-y-3">
+        <h2 class="font-headline text-lg sm:text-xl font-bold uppercase text-primary tracking-wide">
+          9. Modificaciones y Contacto
+        </h2>
+        <p>
+          Podemos actualizar estas Condiciones del Servicio ocasionalmente. La fecha de última actualización reflejada en
+          la parte superior indicará la versión vigente. El uso continuado del servicio tras la publicación de cambios
+          implica la aceptación de la versión actualizada.
+        </p>
+        <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-3 text-sm">
+          <div class="px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-white/10">
+            <span class="text-outline uppercase font-mono text-xs block">Contacto del Desarrollador</span>
+            <a href="mailto:juliusnovachrono687@gmail.com"
+              class="text-primary font-semibold hover:underline">juliusnovachrono687@gmail.com</a>
+          </div>
+          <div class="px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-white/10">
+            <span class="text-outline uppercase font-mono text-xs block">Documento Relacionado</span>
+            <a href="privacy.html" class="text-tertiary font-semibold hover:underline">Ver Política de Privacidad →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-surface-container-lowest py-6">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant">
+      <div class="flex items-center gap-3">
+        <img src="assets/scar_logo.png" alt="SCAR" class="h-7 w-auto object-contain">
+        <span>SCAR // Julius_Bot — Score Calculation &amp; Analytics Records</span>
+      </div>
+      <div class="flex items-center gap-4 font-headline uppercase tracking-wider">
+        <a href="index.html" class="hover:text-primary transition-colors">Portal</a>
+        <a href="terms.html" class="text-primary">Condiciones del Servicio</a>
+        <a href="privacy.html" class="hover:text-primary transition-colors">Política de Privacidad</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
