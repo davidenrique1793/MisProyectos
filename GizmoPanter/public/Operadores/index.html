@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Comando - Arena Panter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: { colors: { panterRed: '#dc2626', panterDark: '#0b0f19', panterLight: '#dc2626' } }
+            }
+        }
+    </script>
+    <style>
+        body { transition: background-color 0.3s ease, color 0.3s ease; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #ffffff; border-radius: 4px; }
+        .dark ::-webkit-scrollbar-thumb { background: #dc2626; }
+        .dark-mode { background: #111827 !important; border: 1px solid rgba(220, 38, 38, 0.4) !important; color: #fff !important; }
+        .light-mode { background: #ffffff !important; border: 1px solid rgba(220, 38, 38, 0.2) !important; color: #000 !important; }
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(220, 38, 38, 0.4); border-radius: 2px; }
+        @keyframes latidoPeligro {
+            0%, 100% { border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 0 10px rgba(239, 68, 68, 0.1); }
+            50% { border-color: rgba(239, 68, 68, 1); box-shadow: 0 0 18px rgba(239, 68, 68, 0.5); }
+        }
+        .alerta-tiempo { animation: latidoPeligro 1.2s infinite; }
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: scale(0.92) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-gaming { animation: modalSlideIn 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 8px rgba(220, 38, 38, 0.3), inset 0 0 8px rgba(220, 38, 38, 0.05); }
+            50% { box-shadow: 0 0 16px rgba(220, 38, 38, 0.5), inset 0 0 12px rgba(220, 38, 38, 0.1); }
+        }
+        .glow-pulse { animation: glowPulse 2s ease-in-out infinite; }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-card-in { animation: fadeSlideUp 0.35s ease-out both; }
+        .filters-scroll { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .filters-scroll::-webkit-scrollbar { display: none; }
+        .toggle-pass-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 2px;
+            color: #9ca3af;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .toggle-pass-btn:hover { color: #dc2626; }
+    </style>
+</head>
+<body class="bg-panterLight dark:bg-panterDark text-gray-900 dark:text-gray-100 font-sans min-h-screen relative overflow-x-hidden">
+
+    <div class="absolute inset-0 pointer-events-none z-0">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="circuit-light" width="250" height="250" patternUnits="userSpaceOnUse">
+                    <g fill="none" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M 10 10 L 90 10 L 130 50 L 130 110 L 110 130 L 10 130 Z"/>
+                        <path d="M 20 20 L 80 20 L 110 50 L 110 100 L 90 120 L 20 120"/>
+                        <path d="M 150 10 L 190 50 L 190 150 L 150 190"/>
+                        <path d="M 10 150 L 50 190 L 120 190"/>
+                        <path d="M 50 50 L 50 90 L 70 110"/>
+                        <circle cx="90" cy="10" r="3" fill="rgba(255, 255, 255, 0.2)"/>
+                        <circle cx="130" cy="50" r="3" fill="rgba(255, 255, 255, 0.2)"/>
+                    </g>
+                </pattern>
+                <pattern id="circuit-dark" width="250" height="250" patternUnits="userSpaceOnUse">
+                    <g fill="none" stroke="rgba(220, 38, 38, 0.15)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M 10 10 L 90 10 L 130 50 L 130 110 L 110 130 L 10 130 Z"/>
+                        <path d="M 20 20 L 80 20 L 110 50 L 110 100 L 90 120 L 20 120"/>
+                        <path d="M 150 10 L 190 50 L 190 150 L 150 190"/>
+                        <path d="M 10 150 L 50 190 L 120 190"/>
+                        <path d="M 50 50 L 50 90 L 70 110"/>
+                        <circle cx="90" cy="10" r="3" fill="rgba(220, 38, 38, 0.3)"/>
+                        <circle cx="130" cy="50" r="3" fill="rgba(220, 38, 38, 0.3)"/>
+                    </g>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#circuit-light)" class="block dark:hidden"/>
+            <rect width="100%" height="100%" fill="url(#circuit-dark)" class="hidden dark:block"/>
+        </svg>
+    </div>
+
+    <div id="pantalla-conexion" class="flex flex-col items-center justify-center min-h-screen p-4 relative z-10">
+        <div class="bg-gray-900 border border-white/10 p-6 sm:p-8 rounded-2xl shadow-2xl max-w-md w-full relative overflow-hidden modal-gaming glow-pulse">
+            <div class="flex justify-center mb-4 h-20 sm:h-24">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjBCr4SoFHOfVJoy6iIjkAbao5Kza3IhhrOQ&s" alt="Arena Panter" class="h-full object-contain block dark:hidden drop-shadow-md transition-all duration-300">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.dt_DKgpz1FpWTQnE6CWKIQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Arena Panter" class="h-full object-contain hidden dark:block drop-shadow-md transition-all duration-300">
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-center mb-1 text-white uppercase tracking-wider">Arena Panter</h2>
+            <p class="text-[10px] sm:text-xs text-gray-400 text-center mb-6 font-bold uppercase tracking-widest">Autenticacion de Operador</p>
+            <div class="space-y-3 sm:space-y-4">
+                <div class="flex gap-3">
+                    <div class="flex-1">
+                        <label class="flex items-center gap-1.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z"/></svg>
+                            IP del Servidor
+                        </label>
+                        <input type="text" id="input-ip" placeholder="192.168.0.100" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:border-panterRed transition-colors placeholder-gray-600">
+                    </div>
+                    <div class="w-20 sm:w-24">
+                        <label class="flex items-center gap-1.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z"/></svg>
+                            Puerto
+                        </label>
+                        <input type="text" id="input-puerto" value="80" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:border-panterRed transition-colors">
+                    </div>
+                </div>
+                <hr class="border-white/5 my-1">
+                <div>
+                    <label class="flex items-center gap-1.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"></path></svg>
+                        Credencial de Operador
+                    </label>
+                    <input type="text" id="input-usuario" placeholder="Usuario asignado" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:border-panterRed transition-colors placeholder-gray-600">
+                </div>
+                <div>
+                    <label class="flex items-center gap-1.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"></path></svg>
+                        Clave de Seguridad
+                    </label>
+                    <div class="relative">
+                        <input type="password" id="input-password" placeholder="••••••••" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 pr-10 text-white text-sm focus:outline-none focus:border-panterRed transition-colors placeholder-gray-600">
+                        <button type="button" onclick="togglePasswordVisibility('input-password')" class="toggle-pass-btn">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <button onclick="conectarServidor()" class="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-bold py-3.5 rounded-xl transition-all cursor-pointer uppercase tracking-widest shadow-lg shadow-red-500/25 mt-1 flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path></svg>
+                    Iniciar Turno
+                </button>
+            </div>
+            <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-red-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -top-10 -left-10 w-24 h-24 bg-red-500/5 rounded-full blur-2xl pointer-events-none"></div>
+        </div>
+    </div>
+
+    <div id="panel-principal" class="hidden max-w-[1600px] mx-auto p-3 sm:p-4 md:p-6 relative z-10">
+        <header class="flex flex-row justify-between items-center w-full p-3 sm:p-5 bg-gray-900/20 backdrop-blur-sm rounded-2xl border border-white/5 gap-3 mb-4 sm:mb-6 animate-card-in">
+            <div class="flex items-center gap-3 sm:gap-4 flex-shrink-0 min-w-0">
+                <div class="h-14 w-14 sm:h-16 sm:w-16 bg-gray-900 border-2 border-white/10 p-0.5 rounded-full shadow-2xl flex items-center justify-center overflow-hidden flex-shrink-0">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjBCr4SoFHOfVJoy6iIjkAbao5Kza3IhhrOQ&s" class="h-full w-full object-cover rounded-full" alt="Logo">
+                </div>
+                <div class="flex flex-col leading-tight min-w-0">
+                    <span class="text-sm sm:text-base font-black uppercase tracking-widest text-panterRed leading-none">Arena Panter</span>
+                    <span class="text-sm sm:text-lg font-bold text-gray-300 dark:text-gray-200 leading-tight truncate max-w-[140px] sm:max-w-[260px]">Centro de Comando</span>
+                    <span class="text-[11px] sm:text-xs font-bold text-gray-500 leading-tight flex items-center gap-1.5 mt-1">
+                        <svg class="w-3.5 h-3.5 text-panterRed flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"></path></svg>
+                        En Turno: <span id="txt-operador-activo" class="text-white font-black uppercase tracking-wider"></span>
+                    </span>
+                </div>
+            </div>
+            <div class="flex flex-row items-center gap-2 sm:gap-3 flex-shrink-0">
+                <button onclick="toggleTheme()" class="bg-gray-900 border border-white/10 p-2 text-white rounded-xl hover:border-panterRed transition-all shadow-md flex items-center justify-center h-11 w-11 sm:h-12 sm:w-12 flex-shrink-0" title="Cambiar Tema"><span id="theme-icon" class="text-sm sm:text-lg">🌞</span></button>
+                <button onclick="desconectarServidor()" class="bg-gray-900 border border-white/10 p-2 text-white rounded-xl hover:border-panterRed transition-all shadow-md flex items-center justify-center h-11 w-11 sm:h-12 sm:w-12 flex-shrink-0" title="Cerrar Turno">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-red-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="flex flex-col sm:flex-row gap-3 mb-4 sm:mb-6 items-stretch sm:items-center justify-between bg-gray-900/40 backdrop-blur-sm p-3 rounded-2xl border border-white/5 animate-card-in" style="animation-delay: 0.05s">
+            <div class="flex gap-2 overflow-x-auto filters-scroll pb-1 sm:pb-0 flex-nowrap">
+                <button onclick="setFiltro('todos')" id="btn-filtro-todos" class="px-4 sm:px-5 py-2.5 text-[11px] sm:text-xs font-bold rounded-xl border border-panterRed bg-red-500/10 text-panterRed transition-all whitespace-nowrap flex-shrink-0 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+                    Todas
+                </button>
+                <button onclick="setFiltro('libres')" id="btn-filtro-libres" class="px-4 sm:px-5 py-2.5 text-[11px] sm:text-xs font-bold rounded-xl border border-white/10 bg-white/5 text-gray-400 hover:text-green-400 transition-all whitespace-nowrap flex-shrink-0 flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block"></span>Libres
+                </button>
+                <button onclick="setFiltro('en_uso')" id="btn-filtro-en_uso" class="px-4 sm:px-5 py-2.5 text-[11px] sm:text-xs font-bold rounded-xl border border-white/10 bg-white/5 text-gray-400 hover:text-panterRed transition-all whitespace-nowrap flex-shrink-0 flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span>En Uso
+                </button>
+                <button onclick="setFiltro('mantenimiento')" id="btn-filtro-mantenimiento" class="px-4 sm:px-5 py-2.5 text-[11px] sm:text-xs font-bold rounded-xl border border-white/10 bg-white/5 text-gray-400 hover:text-amber-500 transition-all whitespace-nowrap flex-shrink-0 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17l-5.1-5.1m5.1 5.1L16.5 9m-5.08 6.17l5.1-5.1M4.5 20.25h15a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25h-15a2.25 2.25 0 00-2.25 2.25v11.25A2.25 2.25 0 004.5 20.25z"/></svg>
+                    Mantto
+                </button>
+                <button onclick="setFiltro('consolas')" id="btn-filtro-consolas" class="px-4 sm:px-5 py-2.5 text-[11px] sm:text-xs font-bold rounded-xl border border-white/10 bg-white/5 text-gray-400 hover:text-purple-400 transition-all whitespace-nowrap flex-shrink-0 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h17.25c.621 0 1.125-.504 1.125-1.125V4.875c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125z"/></svg>
+                    Consolas
+                </button>
+                <button onclick="setFiltro('pcs')" id="btn-filtro-pcs" class="px-4 sm:px-5 py-2.5 text-[11px] sm:text-xs font-bold rounded-xl border border-white/10 bg-white/5 text-gray-400 hover:text-blue-400 transition-all whitespace-nowrap flex-shrink-0 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 7.41A2.25 2.25 0 012.25 5.495V5.25"/></svg>
+                    PCs
+                </button>
+            </div>
+            <div class="w-full sm:w-64 md:w-72 relative flex-shrink-0">
+                <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                <input type="text" id="input-buscar-pc" oninput="aplicarFiltrosPCs()" placeholder="Buscar equipo o cliente..." class="w-full pl-9 pr-3 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:border-panterRed transition-colors placeholder-gray-600">
+            </div>
+        </div>
+
+        <div id="grid-pcs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4"></div>
+    </div>
+
+    <div id="modal-asignar" class="fixed inset-0 bg-gray-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 hidden z-50">
+        <div class="bg-gray-900 border border-white/10 p-5 sm:p-6 rounded-2xl max-w-sm w-full shadow-2xl relative modal-gaming glow-pulse mx-2">
+            <button onclick="cerrarModal()" class="absolute top-3 right-3 w-7 h-7 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-panterRed" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <div>
+                    <h3 class="text-base sm:text-lg font-black text-white uppercase tracking-wide">Asignar Equipo</h3>
+                    <p id="modal-pc-name" class="text-xs font-bold text-panterRed font-mono mt-0.5"></p>
+                </div>
+            </div>
+            <input type="hidden" id="modal-host-id">
+            <input type="hidden" id="modal-host-type">
+            
+            <div class="mb-5">
+                <label class="flex items-center gap-1.5 text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"></path></svg>
+                    Nombre de Usuario (Gizmo)
+                </label>
+                <div class="relative">
+                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"></path></svg>
+                    <input type="text" id="input-username-directo" placeholder="Username" class="w-full bg-white/5 border border-white/10 rounded-xl pl-9 pr-4 py-2.5 text-white font-bold focus:outline-none focus:border-panterRed tracking-wide text-base placeholder-gray-600 transition-colors">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 border-t border-white/5 gap-2">
+                <button id="btn-modo-admin" onclick="activarMantenimiento()" title="Entrar en Modo Administrador" class="text-[10px] sm:text-xs bg-amber-500/10 border border-amber-500/20 text-amber-400 hover:bg-amber-500/20 px-3 py-2.5 rounded-xl font-black cursor-pointer transition-all uppercase flex items-center justify-center gap-1.5 h-10 flex-shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17l-5.1-5.1m5.1 5.1L16.5 9m-5.08 6.17l5.1-5.1M4.5 20.25h15a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25h-15a2.25 2.25 0 00-2.25 2.25v11.25A2.25 2.25 0 004.5 20.25z"/></svg>
+                    Admin
+                </button>
+                <div class="flex gap-2 flex-1 justify-end" id="contenedor-botones-derecha">
+                    <button onclick="cerrarModal()" class="text-[10px] sm:text-xs bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-2.5 rounded-xl text-gray-400 hover:text-white font-bold cursor-pointer transition-all uppercase h-10 flex items-center justify-center flex-shrink-0">Cancelar</button>
+                    <button onclick="confirmarAsignacion()" class="text-[10px] sm:text-xs bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white px-4 py-2.5 rounded-xl font-bold cursor-pointer transition-all shadow-md shadow-red-500/20 uppercase tracking-wide flex items-center justify-center gap-1.5 h-10 flex-shrink-0">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path></svg>
+                        Iniciar Juego
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        let intervalLoop = null; let todosLosPCs = []; let filtroActualEstado = 'todos'; 
+
+        function togglePasswordVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            const btn = input.parentElement.querySelector('.toggle-pass-btn');
+            if (!input || !btn) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"/></svg>';
+            } else {
+                input.type = 'password';
+                btn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>';
+            }
+        }
+
+        function toggleTheme() {
+            const htmlTag = document.documentElement; htmlTag.classList.toggle('dark');
+            localStorage.setItem('panter_theme', htmlTag.classList.contains('dark') ? 'dark' : 'light');
+            const icon = document.getElementById('theme-icon');
+            if (htmlTag.classList.contains('dark')) {
+                icon.innerHTML = '<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>';
+            } else {
+                icon.innerHTML = '<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>';
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => { 
+            const savedTheme = localStorage.getItem('panter_theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').innerHTML = '<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-icon').innerHTML = '<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>';
+            }
+            
+            const ipGuardada = localStorage.getItem("gizmo_ip");
+            const ipServidor = window.location.hostname;
+            if (ipServidor && ipServidor !== 'localhost' && ipServidor !== '127.0.0.1') {
+                document.getElementById("input-ip").value = ipServidor;
+            } else if (ipGuardada) {
+                document.getElementById("input-ip").value = ipGuardada;
+            }
+            if(localStorage.getItem("gizmo_port")) document.getElementById("input-puerto").value = localStorage.getItem("gizmo_port");
+            if(localStorage.getItem("panter_operador")) document.getElementById("input-usuario").value = localStorage.getItem("panter_operador");
+
+            verificarConexion(); 
+        });
+
+        function getRedHeaders() {
+            return {
+                'Content-Type': 'application/json',
+                'gizmo-token': localStorage.getItem("gizmo_token"),
+                'gizmo-ip': localStorage.getItem("gizmo_ip"),
+                'gizmo-port': localStorage.getItem("gizmo_port")
+            }
+        }
+
+        function verificarEstadoSesion(status) {
+            if (status === 401) {
+                if(intervalLoop) clearInterval(intervalLoop);
+                localStorage.removeItem("gizmo_token");
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Turno Expirado',
+                    text: 'Tu sesión de operador ha vencido en Gizmo. Por favor re-autentícate.',
+                    confirmButtonColor: '#dc2626',
+                    customClass: { popup: document.documentElement.classList.contains('dark') ? 'dark-mode' : 'light-mode' }
+                }).then(() => { verificarConexion(); });
+                return true;
+            }
+            return false;
+        }
+
+        function verificarConexion() {
+            const token = localStorage.getItem("gizmo_token"); const ip = localStorage.getItem("gizmo_ip"); const port = localStorage.getItem("gizmo_port");
+            if (token && ip && port) {
+                document.getElementById("pantalla-conexion").classList.add("hidden"); document.getElementById("panel-principal").classList.remove("hidden");
+                document.getElementById("txt-operador-activo").innerText = localStorage.getItem("panter_operador") || "Asignado";
+                if(intervalLoop) clearInterval(intervalLoop); cargarPCs(); intervalLoop = setInterval(cargarPCs, 4000); 
+            } else {
+                document.getElementById("pantalla-conexion").classList.remove("hidden"); document.getElementById("panel-principal").classList.add("hidden");
+                if(intervalLoop) clearInterval(intervalLoop);
+                setTimeout(() => { if(document.getElementById("input-password")) document.getElementById("input-password").focus(); }, 200);
+            }
+        }
+
+        async function conectarServidor() {
+            const ip = document.getElementById("input-ip").value.trim(); const puerto = document.getElementById("input-puerto").value.trim();
+            const username = document.getElementById("input-usuario").value.trim(); const password = document.getElementById("input-password").value.trim();
+            try {
+                const r = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ip, puerto, username, password }) });
+                const d = await r.json();
+                if (!r.ok) throw new Error(d.error);
+                localStorage.setItem("gizmo_ip", ip); localStorage.setItem("gizmo_port", puerto); localStorage.setItem("gizmo_token", d.token); localStorage.setItem("panter_operador", username);
+                document.getElementById("input-usuario").value = "";
+                document.getElementById("input-password").value = "";
+                verificarConexion();
+            } catch (e) { Swal.fire({ icon: 'error', title: 'Error', text: e.message, confirmButtonColor: '#dc2626', customClass: { popup: document.documentElement.classList.contains('dark') ? 'dark-mode' : 'light-mode' } }); }
+        }
+
+        function desconectarServidor() { 
+            if(intervalLoop) clearInterval(intervalLoop);
+            localStorage.removeItem("gizmo_token"); 
+            verificarConexion(); 
+        }
+
+        async function cargarPCs() {
+            try {
+                const r = await fetch('/api/pcs?_t=' + new Date().getTime(), { method: 'GET', headers: getRedHeaders() });
+                if (verificarEstadoSesion(r.status)) return;
+                if (!r.ok) return; todosLosPCs = await r.json(); aplicarFiltrosPCs(); 
+            } catch (e) { console.error(e); }
+        }
+
+        function setFiltro(tipo) {
+            filtroActualEstado = tipo;
+            document.getElementById("input-buscar-pc").value = ""; 
+            const btns = ['todos', 'libres', 'en_uso', 'mantenimiento', 'consolas', 'pcs'];
+            btns.forEach(b => {
+                const el = document.getElementById('btn-filtro-' + b);
+                if(el) el.className = "px-4 sm:px-5 py-2.5 text-[11px] sm:text-xs font-bold rounded-xl border transition-all border-white/10 bg-white/5 text-gray-400 whitespace-nowrap flex-shrink-0 flex items-center gap-1.5";
+            });
+            document.getElementById('btn-filtro-' + tipo).className = "px-4 sm:px-5 py-2.5 text-[11px] sm:text-xs font-bold rounded-xl border transition-all border-panterRed bg-red-500/10 text-panterRed whitespace-nowrap flex-shrink-0 flex items-center gap-1.5";
+            aplicarFiltrosPCs();
+        }
+
+        function aplicarFiltrosPCs() {
+            const textoBusqueda = document.getElementById("input-buscar-pc").value.toLowerCase().trim();
+            const pcFiltrados = todosLosPCs.filter(pc => {
+                let pasaTexto = pc.name.toLowerCase().includes(textoBusqueda) || (pc.usuarioActual && pc.usuarioActual.toLowerCase().includes(textoBusqueda));
+                let pasaEstado = true;
+                if (filtroActualEstado === 'libres') pasaEstado = !pc.enMantenimiento && !pc.usuarioActual && !pc.estaApagada && !pc.isOutOfOrder;
+                if (filtroActualEstado === 'en_uso') pasaEstado = !!pc.usuarioActual && !pc.enMantenimiento;
+                if (filtroActualEstado === 'mantenimiento') pasaEstado = !!pc.enMantenimiento;
+                if (filtroActualEstado === 'consolas') pasaEstado = pc.hostType === 1;
+                if (filtroActualEstado === 'pcs') pasaEstado = pc.hostType === 0;
+                return pasaTexto && pasaEstado;
+            });
+            renderizerGridUltracompacto(pcFiltrados);
+        }
+
+        function renderizerGridUltracompacto(pcs) {
+            const grid = document.getElementById("grid-pcs");
+            if (!grid) return; grid.innerHTML = "";
+            pcs.forEach(pc => {
+                let bgClase = ""; let iconoDispositivo = pc.hostType === 1 ? "🎮" : "🖥️"; let accionClick = ""; let contenidoTarjeta = "";
+                let alertaTiempoActiva = false; let colorTiempo = "text-panterRed dark:text-red-400"; let textoAdvertencia = "";
+
+                if (pc.usuarioActual && pc.tiempoRestante && pc.tiempoRestante !== 'Ilimitado' && !pc.tiempoRestante.startsWith('Corrido')) {
+                    const pt = pc.tiempoRestante.split(':');
+                    if (pt.length === 3 && parseInt(pt[0], 10) === 0 && parseInt(pt[1], 10) <= 5) {
+                        alertaTiempoActiva = true; colorTiempo = "text-red-600 dark:text-red-400 font-extrabold";
+                        textoAdvertencia = `<span class="bg-red-600 text-white text-[9px] uppercase tracking-widest font-bold px-1.5 py-0.5 rounded animate-pulse">Casi Listo</span>`;
+                    }
+                }
+
+                if (pc.enMantenimiento) {
+                    bgClase = "bg-amber-50 dark:bg-amber-900/10 border-amber-300 dark:border-amber-700/80 hover:border-amber-500 transition-all cursor-pointer shadow-sm";
+                    contenidoTarjeta = `<div class="flex items-center w-full"><div class="text-4xl mr-4 relative drop-shadow-sm">🔧<div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-gray-900 bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)]"></div></div><div class="flex-1 min-w-0"><div class="font-black text-amber-700 dark:text-amber-400 text-lg truncate">${pc.name}</div><div class="text-xs font-bold text-amber-600 dark:text-amber-500 uppercase mt-1 tracking-wide">Modo Administrador</div></div></div>`;
+                    accionClick = `onclick="gestionarMantenimiento(${pc.id}, '${pc.name}', false)"`;
+                } else if (pc.isOutOfOrder) {
+                    bgClase = "bg-orange-50 dark:bg-orange-950/20 border-orange-300 dark:border-orange-900/50 opacity-80";
+                    contenidoTarjeta = `<div class="flex items-center w-full"><div class="text-4xl opacity-50 mr-4 drop-shadow-sm">${iconoDispositivo}</div><div class="flex-1 min-w-0"><div class="font-black text-gray-700 dark:text-gray-400 truncate text-lg">${pc.name}</div><div class="text-xs text-orange-600 dark:text-orange-500 font-bold uppercase mt-0.5">Dañada / Mantenimiento</div></div></div>`;
+                } else if (pc.estaApagada) {
+                    bgClase = "bg-gray-100 dark:bg-gray-950 border-gray-200 dark:border-gray-900 opacity-60";
+                    contenidoTarjeta = `<div class="flex items-center w-full"><div class="text-4xl opacity-30 mr-4 filter grayscale">${iconoDispositivo}</div><div class="flex-1 min-w-0"><div class="font-bold text-gray-500 dark:text-gray-600 truncate text-lg">${pc.name}</div><div class="text-xs font-bold text-gray-400 dark:text-gray-700 uppercase mt-0.5">Apagada (Offline)</div></div></div>`;
+                    accionClick = `onclick="abrirModalAsignar(${pc.id}, '${pc.name}', ${pc.hostType})"`; 
+                } else if (pc.usuarioActual) {
+                    bgClase = alertaTiempoActiva ? "alerta-tiempo border-red-500 bg-red-50 dark:bg-red-900/10 cursor-pointer" : "bg-white dark:bg-gray-900 border-red-200 dark:border-red-900/50 hover:border-panterRed dark:hover:border-panterRed transition-all cursor-pointer shadow-sm";
+                    contenidoTarjeta = `<div class="flex items-center w-full"><div class="text-4xl mr-4 relative drop-shadow-md">${iconoDispositivo}<div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-gray-900 ${alertaTiempoActiva ? 'bg-red-600 animate-ping' : 'bg-panterRed shadow-[0_0_8px_rgba(220,38,38,0.8)]'}"></div></div><div class="flex-1 min-w-0 flex flex-col justify-center"><div class="flex justify-between items-center mb-0.5"><span class="font-black text-gray-900 dark:text-white text-lg truncate">${pc.name}</span>${textoAdvertencia}</div><div class="text-xs font-bold text-gray-600 dark:text-gray-400 truncate flex items-center gap-1"><span class="text-panterRed">👤</span> ${pc.usuarioActual}</div><div class="text-sm font-black font-mono mt-1 ${colorTiempo} tracking-wider">⏳ ${pc.tiempoRestante || 'ILIMITADO'}</div></div></div>`;
+                    
+                    if (pc.hostType === 1) {
+                        const desgloseString = encodeURIComponent(JSON.stringify(pc.desgloseUsuarios));
+                        accionClick = `onclick="gestionarMultiUsuarioConsola(${pc.id}, '${pc.name}', '${desgloseString}')"`;
+                    } else {
+                        accionClick = `onclick="retirarUsuario(${pc.id}, '${pc.name}', ${pc.usuarioActualId}, '${pc.usuarioActual}', '${pc.tiempoRestante || 'Ilimitado'}')"`;
+                    }
+                } else {
+                    bgClase = "bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800 hover:border-green-500 dark:hover:border-green-500 transition-all cursor-pointer shadow-sm";
+                    contenidoTarjeta = `<div class="flex items-center w-full group"><div class="text-4xl mr-4 relative drop-shadow-sm group-hover:scale-110 transition-transform">${iconoDispositivo}<div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-gray-900 bg-green-500"></div></div><div class="flex-1 min-w-0"><div class="font-black text-gray-900 dark:text-gray-300 text-lg truncate group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">${pc.name}</div><div class="text-xs font-bold text-green-600 dark:text-green-500 uppercase mt-1 tracking-wide">Disponible</div></div></div>`;
+                    accionClick = `onclick="abrirModalAsignar(${pc.id}, '${pc.name}', ${pc.hostType})"`;
+                }
+                grid.innerHTML += `<div ${accionClick} class="border rounded-2xl p-4 flex flex-col justify-center h-[105px] ${bgClase}">${contenidoTarjeta}</div>`;
+            });
+        }
+
+        async function abrirModalAsignar(hostId, pcName, hostType) {
+            document.getElementById("modal-host-id").value = hostId; 
+            document.getElementById("modal-pc-name").innerText = pcName; 
+            document.getElementById("modal-host-type").value = hostType;
+            document.getElementById("input-username-directo").value = ""; 
+            
+            const btnAdmin = document.getElementById("btn-modo-admin");
+            if (hostType === 1) { btnAdmin.classList.add("hidden"); btnAdmin.classList.remove("flex"); } 
+            else { btnAdmin.classList.remove("hidden"); btnAdmin.classList.add("flex"); }
+
+            document.getElementById("modal-asignar").classList.remove("hidden");
+            setTimeout(() => document.getElementById("input-username-directo").focus(), 100); 
+        }
+
+        function cerrarModal() { document.getElementById("modal-asignar").classList.add("hidden"); }
+
+        async function confirmarAsignacion() {
+            const hostId = document.getElementById("modal-host-id").value; 
+            const hostType = document.getElementById("modal-host-type").value;
+            const usernamePlayer = document.getElementById("input-username-directo").value.trim();
+            
+            if(!usernamePlayer) { 
+                Swal.fire({ icon: 'warning', title: 'Falta información', text: 'Escribe el nombre de usuario del jugador.', confirmButtonColor: '#dc2626', customClass: { popup: 'dark-mode' } }); 
+                return; 
+            }
+            cerrarModal();
+            ejecutarAccion(hostId, 'login', null, usernamePlayer, hostType === "1");
+        }
+
+        async function gestionarMultiUsuarioConsola(hostId, pcName, desgloseStringEncoded) {
+            const isDark = document.documentElement.classList.contains('dark');
+            const listaUsuarios = JSON.parse(decodeURIComponent(desgloseStringEncoded));
+            
+            let tablaHTML = `<div style="overflow-x:auto; margin-bottom:15px; border-radius:10px; border:1px solid ${isDark ? '#374151' : '#e5e7eb'};">
+                <table style="width:100%; border-collapse:collapse; text-align:left; font-size:14px; background:${isDark ? '#1f2937' : '#f9fafb'};">
+                    <thead>
+                        <tr style="border-bottom: 2px solid ${isDark ? '#374151' : '#e5e7eb'}; background:${isDark ? '#111827' : '#f3f4f6'}; color:${isDark ? '#9ca3af' : '#4b5563'}; font-weight:bold;">
+                            <th style="padding:10px;">Jugador</th>
+                            <th style="padding:10px;">Tiempo</th>
+                            <th style="padding:10px; text-align:center;">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+            
+            listaUsuarios.forEach(u => {
+                tablaHTML += `<tr style="border-bottom:1px solid ${isDark ? '#374151' : '#e5e7eb'}; color:${isDark ? '#ffffff' : '#111827'};">
+                    <td style="padding:10px; font-weight:bold;">👤 ${u.username}</td>
+                    <td style="padding:10px; font-family:monospace; font-weight:bold; color:#dc2626;">⏳ ${u.tiempo}</td>
+                    <td style="padding:10px; text-align:center;">
+                        <button onclick="window.cerrarSesionIndividual(${hostId}, ${u.id}, '${u.username}')" style="background:#dc2626; color:white; font-weight:bold; font-size:11px; padding:6px 10px; border-radius:6px; cursor:pointer; text-transform:uppercase; border:none; box-shadow:0 2px 4px rgba(220,38,38,0.2);">Quitar</button>
+                    </td>
+                </tr>`;
+            });
+            
+            tablaHTML += `</tbody></table></div>`;
+            const tiraTodosLosIds = listaUsuarios.map(u => u.id).join(',');
+
+            Swal.fire({
+                title: `<span style="color:#dc2626; font-weight:900;">${pcName}</span>`,
+                html: tablaHTML,
+                showCancelButton: true,
+                showDenyButton: true,
+                confirmButtonColor: '#10b981',
+                denyButtonColor: '#374151',
+                cancelButtonColor: isDark ? '#4b5563' : '#9ca3af',
+                confirmButtonText: '➕ AÑADIR JUGADOR',
+                denyButtonText: '🛑 CERRAR TODO',
+                cancelButtonText: 'SALIR',
+                customClass: { popup: isDark ? 'dark-mode' : 'light-mode' }
+            }).then((result) => {
+                if (result.isConfirmed) { abrirModalAsignar(hostId, pcName, 1); }
+                else if (result.isDenied) { ejecutarAccion(hostId, 'logout', tiraTodosLosIds); }
+            });
+        }
+
+        window.cerrarSesionIndividual = async function(hostId, userId, username) {
+            Swal.close();
+            const isDark = document.documentElement.classList.contains('dark');
+            const conf = await Swal.fire({
+                title: 'Confirmación',
+                html: `¿Estás seguro de que deseas cerrar la sesión del jugador <b>${username}</b>?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc2626',
+                cancelButtonColor: isDark ? '#374151' : '#9ca3af',
+                confirmButtonText: 'SÍ, RETIRAR',
+                cancelButtonText: 'CANCELAR',
+                customClass: { popup: isDark ? 'dark-mode' : 'light-mode' }
+            });
+            if (conf.isConfirmed) ejecutarAccion(hostId, 'logout', userId);
+        };
+
+        function activarMantenimiento() { const hostId = document.getElementById("modal-host-id").value; cerrarModal(); peticionMantenimiento(hostId, true); }
+
+        async function gestionarMantenimiento(hostId, pcName, habilitar) {
+            const isDark = document.documentElement.classList.contains('dark');
+            const result = await Swal.fire({ title: 'Desbloquear Equipo', text: `¿Quitar Modo Administrador de ${pcName}?`, icon: 'question', showCancelButton: true, confirmButtonColor: '#10b981', cancelButtonColor: isDark ? '#374151' : '#9ca3af', confirmButtonText: 'SÍ, QUITAR', cancelButtonText: 'CANCELAR', customClass: { popup: isDark ? 'dark-mode' : 'light-mode' } });
+            if (result.isConfirmed) peticionMantenimiento(hostId, false);
+        }
+
+        async function peticionMantenimiento(hostId, estadoBool) {
+            try {
+                const r = await fetch('/api/pc/mantenimiento', { method: 'POST', headers: getRedHeaders(), body: JSON.stringify({ hostId, estado: estadoBool }) });
+                if (verificarEstadoSesion(r.status)) return;
+                cargarPCs(); 
+            } catch (e) { console.error(e); }
+        }
+
+        async function retirarUsuario(hostId, pcName, userId, userName, timeLeft) {
+            const isDark = document.documentElement.classList.contains('dark');
+            const result = await Swal.fire({ title: `<span style="color:#dc2626; font-weight:900;">${pcName}</span>`, html: `<div style="background: ${isDark ? '#1f2937' : '#f3f4f6'}; padding: 20px; border-radius: 12px; text-align: left; margin-bottom: 10px; border: 1px solid ${isDark ? '#374151' : '#e5e7eb'};"><p style="color: ${isDark ? '#9ca3af' : '#4b5563'}; margin: 0 0 10px 0; font-size: 14px; font-weight: bold; text-transform: uppercase;">Jugador Actual</p><p style="color: ${isDark ? '#ffffff' : '#111827'}; margin: 0 0 15px 0; font-size: 18px; font-weight: 900;">👤 ${userName}</p><p style="color: ${isDark ? '#9ca3af' : '#4b5563'}; margin: 0 0 5px 0; font-size: 14px; font-weight: bold; text-transform: uppercase;">Tiempo Restante</p><p style="color: #dc2626; margin: 0; font-size: 24px; font-weight: 900; font-family: monospace;">⏳ ${timeLeft}</p></div>`, showCancelButton: true, confirmButtonColor: '#dc2626', cancelButtonColor: isDark ? '#374151' : '#9ca3af', confirmButtonText: 'CERRAR SESIÓN', cancelButtonText: 'CANCELAR', customClass: { popup: isDark ? 'dark-mode' : 'light-mode' } });
+            if (result.isConfirmed) ejecutarAccion(hostId, 'logout', userId);
+        }
+
+        async function ejecutarAccion(hostId, accion, userId = null, usernamePlayer = '', isConsola = false) {
+            try {
+                const r = await fetch('/api/pc/accion', { 
+                    method: 'POST', 
+                    headers: getRedHeaders(), 
+                    body: JSON.stringify({ hostId, accion, userId, usernamePlayer, isConsola }) 
+                });
+                
+                if (verificarEstadoSesion(r.status)) return;
+                const d = await r.json();
+                
+                if (!r.ok) {
+                    const isDark = document.documentElement.classList.contains('dark');
+                    Swal.fire({ icon: 'error', title: '<span style="color:#dc2626;font-weight:900;">ERROR DE ASIGNACIÓN</span>', html: `<p style="font-weight:bold; font-size:15px;">${d.error || 'Operación rechazada.'}</p>`, confirmButtonText: 'ENTENDIDO', confirmButtonColor: '#dc2626', customClass: { popup: isDark ? 'dark-mode' : 'light-mode' } });
+                    return;
+                }
+                cargarPCs();
+            } catch (e) { console.error(e); }
+        }
+    </script>
+</body>
+</html>

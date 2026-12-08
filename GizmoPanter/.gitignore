@@ -1,0 +1,38 @@
+# Dependencias
+node_modules/
+
+# Credenciales y secrets - NUNCA SUBIR
+credenciales.json
+google_config.json
+google_service.js
+google-apps-script.gs
+*.env
+*.env.local
+*.env.*.local
+
+# Build outputs
+*.exe
+dist/
+build/
+*.lnk
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+.nyc_output/
+
+# Misc
+*.pem

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Clientes - Arena Panter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: { 
+                    colors: { 
+                        panterRed: '#dc2626', 
+                        panterDark: '#0a0a0a', 
+                        panterLight: '#f8fafc' 
+                    } 
+                }
+            }
+        }
+    </script>
+    <style>
+        body { transition: background-color 0.3s ease, color 0.3s ease; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b91c1c; }
+        
+        /* Estilo para los inputs de tipo date nativos */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.5);
+        }
+        .dark input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+        .toggle-pass-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 2px;
+            color: #9ca3af;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .toggle-pass-btn:hover { color: #dc2626; }
+    </style>
+</head>
+<body class="bg-panterLight dark:bg-panterDark text-gray-900 dark:text-gray-100 font-sans min-h-screen flex items-center justify-center p-4 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9InJnYmEoMjIwLCAzOCwgMzgsIDAuMDUpIi8+PC9zdmc+')]">
+
+    <div class="bg-white dark:bg-gray-900 border-t-4 border-panterRed p-8 rounded-2xl shadow-2xl max-w-md w-full relative overflow-hidden transition-all duration-300">
+        
+        <div class="flex justify-center mb-4 h-24">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjBCr4SoFHOfVJoy6iIjkAbao5Kza3IhhrOQ&s" alt="Arena Panter" class="h-full object-contain block dark:hidden drop-shadow-md transition-all duration-300">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.dt_DKgpz1FpWTQnE6CWKIQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Arena Panter" class="h-full object-contain hidden dark:block drop-shadow-md transition-all duration-300">
+        </div>
+
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-black text-gray-900 dark:text-white uppercase tracking-wider">Arena Panter</h2>
+            <p id="subtitulo-portal" class="text-sm text-gray-500 dark:text-gray-400 font-medium mt-1">Ingresa a tu cuenta para revisar tu tiempo disponible</p>
+        </div>
+
+        <div id="seccion-login" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Nombre de Usuario</label>
+                <input type="text" id="login-username" placeholder="Tu usuario de jugador" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-4 py-3 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Contraseña de Jugador</label>
+                <div class="relative">
+                    <input type="password" id="login-password" placeholder="••••••••" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-4 py-3 pr-10 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+                    <button type="button" onclick="togglePasswordVisibility('login-password')" class="toggle-pass-btn">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </button>
+                </div>
+            </div>
+            
+            <button onclick="loginCliente()" class="w-full bg-panterRed hover:bg-red-700 text-white font-bold py-3.5 rounded-lg transition-colors cursor-pointer uppercase tracking-widest shadow-lg shadow-red-500/25 mt-2">
+                Entrar a mi Perfil Seguro
+            </button>
+
+            <div class="text-center pt-2 space-y-2">
+                <p>
+                    <button onclick="conmutarRecuperar(true)" class="text-xs text-panterRed font-black hover:underline cursor-pointer">¿Olvidaste tu contraseña?</button>
+                </p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">
+                    ¿Eres nuevo en el Gaming Center? 
+                    <button onclick="conmutarVista(true)" class="text-panterRed font-black hover:underline cursor-pointer ml-1">Regístrate aquí</button>
+                </p>
+            </div>
+        </div>
+
+        <div id="seccion-registro" class="hidden space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Nombre *</label>
+                    <input type="text" id="reg-firstname" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-3 py-2 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Apellido *</label>
+                    <input type="text" id="reg-lastname" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-3 py-2 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Usuario de Login *</label>
+                <input type="text" id="reg-username" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-4 py-2.5 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Contraseña *</label>
+                <div class="relative">
+                    <input type="password" id="reg-password" placeholder="Mínimo 8 caracteres" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-4 py-2.5 pr-10 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+                    <button type="button" onclick="togglePasswordVisibility('reg-password')" class="toggle-pass-btn">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 dark:bg-gray-950 p-3 rounded-xl border border-gray-200 dark:border-gray-800 flex items-center justify-between gap-4">
+                <div>
+                    <p class="text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wide">¿No posee correo electrónico?</p>
+                    <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-0.5 font-medium">Actívalo si no posee un correo electrónico propio (Menor de edad).</p>
+                </div>
+                <input type="checkbox" id="reg-esmenor" onchange="evaluarFlujoRepresentante()" class="w-5 h-5 accent-panterRed rounded cursor-pointer">
+            </div>
+
+            <div id="contenedor-email">
+                <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Correo Electrónico *</label>
+                <input type="email" id="reg-email" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-4 py-2.5 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+            </div>
+
+            <div id="seccion-representante" class="hidden space-y-4 bg-gray-100/50 dark:bg-gray-950/30 border border-gray-200 dark:border-gray-800 rounded-xl p-3.5 transition-all">
+                <p class="text-[10px] font-mono font-black text-amber-500 uppercase tracking-widest border-b border-gray-200 dark:border-gray-800 pb-1.5 mb-1">👤 Validación de Tutor / Representante Legal</p>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Nombre Rep. *</label>
+                        <input type="text" id="rep-txt-nombre" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-3 py-2 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Apellido Rep. *</label>
+                        <input type="text" id="rep-txt-apellido" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-3 py-2 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Teléfono de Contacto Rep. *</label>
+                    <input type="tel" id="rep-txt-telefono" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-4 py-2.5 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Correo Electrónico Rep. *</label>
+                    <input type="email" id="rep-txt-email" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-4 py-2.5 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Fecha de Nacimiento *</label>
+                <input type="date" id="reg-birthdate" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-4 py-2.5 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm cursor-pointer font-medium">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Número de Teléfono (Opcional)</label>
+                <input type="tel" id="reg-phone" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-4 py-2.5 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+            </div>
+
+            <div class="border border-gray-200 dark:border-gray-800 rounded-xl p-3 bg-gray-50 dark:bg-gray-950/40 text-center">
+                <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-2 tracking-wider">Foto de Perfil (Opcional)</label>
+                <div class="relative w-full h-40 bg-gray-100 dark:bg-gray-950 rounded-lg overflow-hidden flex items-center justify-center border border-gray-300 dark:border-gray-800 mb-2 shadow-inner">
+                    <img id="preview-foto" class="hidden w-full h-full object-cover" alt="Vista previa">
+                    <span id="placeholder-avatar" class="text-4xl filter grayscale opacity-60">👤</span>
+                </div>
+                <div class="flex gap-2 justify-center">
+                    <input type="file" id="input-camara" accept="image/*" capture="user" class="hidden" onchange="procesarFotoNativa(event)">
+                    
+                    <label for="input-camara" class="text-[11px] bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 hover:border-panterRed dark:hover:border-panterRed px-4 py-2 rounded-lg font-bold text-gray-700 dark:text-gray-300 transition-colors cursor-pointer inline-block uppercase tracking-wider shadow-sm">
+                        📸 Tomar Foto
+                    </label>
+                    <button type="button" id="btn-reintentar-foto" onclick="resetearFoto()" class="hidden text-[11px] bg-red-600/10 text-red-600 dark:text-red-400 border border-red-500/30 hover:bg-panterRed hover:text-white px-4 py-2 rounded-lg font-bold transition-all cursor-pointer uppercase tracking-wider">
+                        🗑️ Quitar
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="registrarCliente()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-lg transition-colors cursor-pointer uppercase tracking-widest shadow-lg shadow-emerald-500/25 mt-2">
+                Crear Cuenta de Jugador
+            </button>
+            
+            <div class="text-center pt-1">
+                <button onclick="conmutarVista(false)" class="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-bold underline cursor-pointer">Volver al Login</button>
+            </div>
+        </div>
+
+        <div id="seccion-recuperar" class="hidden space-y-4">
+            <div id="rec-paso-1">
+                <div class="text-center mb-4">
+                    <div class="w-12 h-12 bg-panterRed/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-panterRed" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-black text-gray-900 dark:text-white uppercase">Recuperar Contraseña</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Ingresa tu usuario y correo registrado</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Usuario</label>
+                    <input type="text" id="rec-username" placeholder="Tu usuario de jugador" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-4 py-3 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Correo Electrónico</label>
+                    <input type="email" id="rec-email" placeholder="Tu correo registrado" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-4 py-3 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+                </div>
+                <button onclick="paso1VerificarUsuario()" class="w-full bg-panterRed hover:bg-red-700 text-white font-bold py-3.5 rounded-lg transition-colors cursor-pointer uppercase tracking-widest shadow-lg shadow-red-500/25 mt-2">
+                    Enviar Código de Verificación
+                </button>
+                <div class="text-center pt-2">
+                    <button onclick="conmutarRecuperar(false)" class="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-bold underline cursor-pointer">Volver al Login</button>
+                </div>
+            </div>
+
+            <div id="rec-paso-2" class="hidden">
+                <div class="text-center mb-4">
+                    <div class="w-12 h-12 bg-amber-500/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-black text-gray-900 dark:text-white uppercase">Verificar Código</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1" id="rec-correo-info">Se envió un código a tu correo</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Código de 6 dígitos</label>
+                    <input type="text" id="rec-codigo" placeholder="123456" maxlength="6" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-4 py-3 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm text-center text-2xl tracking-[0.3em] font-bold">
+                </div>
+                <button onclick="paso2ConfirmarCodigo()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-lg transition-colors cursor-pointer uppercase tracking-widest shadow-lg shadow-emerald-500/25 mt-2">
+                    Verificar Código
+                </button>
+            </div>
+
+            <div id="rec-paso-3" class="hidden">
+                <div class="text-center mb-4">
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-black text-gray-900 dark:text-white uppercase">Nueva Contraseña</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Ingresa tu nueva contraseña</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Nueva Contraseña</label>
+                    <div class="relative">
+                        <input type="password" id="rec-nueva-pass" placeholder="Mínimo 8 caracteres" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-4 py-3 pr-10 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+                        <button type="button" onclick="togglePasswordVisibility('rec-nueva-pass')" class="toggle-pass-btn">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Confirmar Contraseña</label>
+                    <div class="relative">
+                        <input type="password" id="rec-confirmar-pass" placeholder="Repite tu contraseña" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-800 rounded-lg px-4 py-3 pr-10 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+                        <button type="button" onclick="togglePasswordVisibility('rec-confirmar-pass')" class="toggle-pass-btn">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <button onclick="paso3CambiarPassword()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-lg transition-colors cursor-pointer uppercase tracking-widest shadow-lg shadow-emerald-500/25 mt-2">
+                    Cambiar Contraseña
+                </button>
+            </div>
+        </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        let fotoCapturadaBase64 = null;
+        let tokenRecuperacionActual = null;
+        let userIdRecuperacion = null;
+
+        function togglePasswordVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            const btn = input.parentElement.querySelector('.toggle-pass-btn');
+            if (!input || !btn) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"/></svg>';
+            } else {
+                input.type = 'password';
+                btn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>';
+            }
+        }
+
+        function conmutarRecuperar(irARecuperar) {
+            document.getElementById("seccion-login").classList.toggle("hidden", irARecuperar);
+            document.getElementById("seccion-registro").classList.add("hidden");
+            document.getElementById("seccion-recuperar").classList.toggle("hidden", !irARecuperar);
+            document.getElementById("rec-paso-1").classList.toggle("hidden", !irARecuperar);
+            document.getElementById("rec-paso-2").classList.add("hidden");
+            document.getElementById("rec-paso-3").classList.add("hidden");
+            document.getElementById("subtitulo-portal").innerText = irARecuperar
+                ? "Restablece tu contraseña de la Arena"
+                : "Ingresa a tu cuenta para revisar tu tiempo disponible";
+            if (irARecuperar) {
+                document.getElementById("rec-username").value = "";
+                document.getElementById("rec-email").value = "";
+                document.getElementById("rec-codigo").value = "";
+                document.getElementById("rec-nueva-pass").value = "";
+                document.getElementById("rec-confirmar-pass").value = "";
+            }
+        }
+
+        async function paso1VerificarUsuario() {
+            const username = document.getElementById("rec-username").value.trim();
+            const email = document.getElementById("rec-email").value.trim();
+            if (!username || !email) {
+                Swal.fire({ icon: 'warning', title: 'Campos Vacíos', text: 'Ingresa tu usuario y correo.', confirmButtonColor: '#dc2626', customClass: { popup: 'dark-mode' } });
+                return;
+            }
+            try {
+                Swal.fire({ title: 'Verificando...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); }, customClass: { popup: 'dark-mode' } });
+                const r = await fetch('/api/cliente/verificar-usuario-recuperacion', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email })
+                });
+                const d = await r.json();
+                if (!r.ok) throw new Error(d.error);
+
+                tokenRecuperacionActual = d.token;
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Código Enviado',
+                    text: `Se envió un código de verificación a: ${email}`,
+                    confirmButtonColor: '#10b981',
+                    customClass: { popup: 'dark-mode' }
+                }).then(() => {
+                    document.getElementById("rec-paso-1").classList.add("hidden");
+                    document.getElementById("rec-paso-2").classList.remove("hidden");
+                    document.getElementById("rec-correo-info").innerText = `Se envió un código a: ${email}`;
+                });
+            } catch (e) {
+                Swal.fire({ icon: 'error', title: 'Error', text: e.message, confirmButtonColor: '#dc2626', customClass: { popup: 'dark-mode' } });
+            }
+        }
+
+        async function paso2ConfirmarCodigo() {
+            const codigo = document.getElementById("rec-codigo").value.trim();
+            if (!codigo || codigo.length < 4) {
+                Swal.fire({ icon: 'warning', title: 'Código Inválido', text: 'Ingresa el código completo.', confirmButtonColor: '#dc2626', customClass: { popup: 'dark-mode' } });
+                return;
+            }
+            try {
+                Swal.fire({ title: 'Verificando código...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); }, customClass: { popup: 'dark-mode' } });
+                const r = await fetch('/api/cliente/confirmar-codigo-recuperacion', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token: tokenRecuperacionActual, code: codigo })
+                });
+                const d = await r.json();
+                if (!r.ok) {
+                    if (d.error === "CÓDIGO_ERRONEO") throw new Error("El código ingresado no es válido.");
+                    throw new Error(d.error);
+                }
+
+                userIdRecuperacion = d.userId;
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Código Correcto',
+                    text: 'Ahora establece tu nueva contraseña.',
+                    confirmButtonColor: '#10b981',
+                    customClass: { popup: 'dark-mode' }
+                }).then(() => {
+                    document.getElementById("rec-paso-2").classList.add("hidden");
+                    document.getElementById("rec-paso-3").classList.remove("hidden");
+                });
+            } catch (e) {
+                Swal.fire({ icon: 'error', title: 'Error', text: e.message, confirmButtonColor: '#dc2626', customClass: { popup: 'dark-mode' } });
+            }
+        }
+
+        async function paso3CambiarPassword() {
+            const nuevaPass = document.getElementById("rec-nueva-pass").value;
+            const confirmarPass = document.getElementById("rec-confirmar-pass").value;
+
+            if (!nuevaPass || !confirmarPass) {
+                Swal.fire({ icon: 'warning', title: 'Campos Vacíos', text: 'Ingresa y confirma tu nueva contraseña.', confirmButtonColor: '#dc2626', customClass: { popup: 'dark-mode' } });
+                return;
+            }
+            if (nuevaPass.length < 8) {
+                Swal.fire({ icon: 'warning', title: 'Contraseña Corta', text: 'La contraseña debe tener mínimo 8 caracteres.', confirmButtonColor: '#dc2626', customClass: { popup: 'dark-mode' } });
+                return;
+            }
+            if (nuevaPass !== confirmarPass) {
+                Swal.fire({ icon: 'warning', title: 'No Coinciden', text: 'Las contraseñas no coinciden. Verifica e intenta de nuevo.', confirmButtonColor: '#dc2626', customClass: { popup: 'dark-mode' } });
+                return;
+            }
+            try {
+                Swal.fire({ title: 'Cambiando contraseña...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); }, customClass: { popup: 'dark-mode' } });
+                const r = await fetch('/api/cliente/cambiar-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: userIdRecuperacion, nuevaPassword: nuevaPass, token: tokenRecuperacionActual })
+                });
+                const d = await r.json();
+                if (!r.ok) throw new Error(d.error);
+
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Contraseña Cambiada!',
+                    text: 'Tu contraseña fue actualizada correctamente. Ya puedes iniciar sesión.',
+                    confirmButtonColor: '#10b981',
+                    customClass: { popup: 'dark-mode' }
+                }).then(() => {
+                    conmutarRecuperar(false);
+                    tokenRecuperacionActual = null;
+                    userIdRecuperacion = null;
+                });
+            } catch (e) {
+                Swal.fire({ icon: 'error', title: 'Error', text: e.message, confirmButtonColor: '#dc2626', customClass: { popup: 'dark-mode' } });
+            }
+        }
+
+        function conmutarVista(irARegistro) {
+            document.getElementById("seccion-login").classList.toggle("hidden", irARegistro);
+            document.getElementById("seccion-registro").classList.toggle("hidden", !irARegistro);
+            document.getElementById("subtitulo-portal").innerText = irARegistro 
+                ? "Regístrate en la base de datos de Arena Panter" 
+                : "Ingresa a tu cuenta para revisar tu tiempo disponible";
+            if (!irARegistro) resetearFoto();
+        }
+
+        function evaluarFlujoRepresentante() {
+            const chkEsMenor = document.getElementById("reg-esmenor");
+            const seccionRep = document.getElementById("seccion-representante");
+            const contenedorEmail = document.getElementById("contenedor-email");
+
+            if (!chkEsMenor || !seccionRep || !contenedorEmail) return;
+
+            // Si está marcado, significa que el chamo NO posee correo propio
+            if (chkEsMenor.checked) {
+                seccionRep.classList.remove("hidden");       // Muestra los campos del tutor legal
+                contenedorEmail.classList.add("hidden");    // Esconde el campo de correo del chamo
+                document.getElementById("reg-email").value = ""; // Limpia la caja del correo del chamo
+            } else {
+                seccionRep.classList.add("hidden");          // Oculta los campos del tutor legal
+                contenedorEmail.classList.remove("hidden"); // Vuelve a mostrar el correo ordinario
+                
+                // Limpiamos los inputs del representante por orden y seguridad
+                document.getElementById("rep-txt-nombre").value = "";
+                document.getElementById("rep-txt-apellido").value = "";
+                document.getElementById("rep-txt-telefono").value = "";
+                document.getElementById("rep-txt-email").value = "";
+            }
+        }
+
+        function procesarFotoNativa(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    const MAX_WIDTH = 400;
+                    const MAX_HEIGHT = 400;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_WIDTH) {
+                            height *= MAX_WIDTH / width;
+                            width = MAX_WIDTH;
+                        }
+                    } else {
+                        if (height > MAX_HEIGHT) {
+                            width *= MAX_HEIGHT / height;
+                            height = MAX_HEIGHT;
+                        }
+                    }
+                    
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    fotoCapturadaBase64 = canvas.toDataURL("image/jpeg", 0.8);
+                    
+                    const preview = document.getElementById("preview-foto");
+                    preview.src = fotoCapturadaBase64;
+                    preview.classList.remove("hidden");
+                    
+                    document.getElementById("placeholder-avatar").classList.add("hidden");
+                    document.getElementById("btn-reintentar-foto").classList.remove("hidden");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetearFoto() {
+            fotoCapturadaBase64 = null;
+            document.getElementById("input-camara").value = "";
+            document.getElementById("preview-foto").src = "";
+            document.getElementById("preview-foto").classList.add("hidden");
+            document.getElementById("placeholder-avatar").classList.remove("hidden");
+            document.getElementById("btn-reintentar-foto").classList.add("hidden");
+        }
+
+        async function loginCliente() {
+            const username = document.getElementById("login-username").value.trim();
+            const password = document.getElementById("login-password").value;
+            if(!username || !password) {
+                Swal.fire({ icon: 'warning', title: 'Campos Vacíos', text: 'Por favor ingresa usuario y contraseña.', customClass: { popup: 'dark-mode' } });
+                return;
+            }
+            try {
+                const r = await fetch('/api/cliente/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const d = await r.json();
+                if (!r.ok) throw new Error(d.error);
+                
+                // 💾 Almacenamiento correcto en el LocalStorage
+                localStorage.setItem("cliente_id", d.id);
+                localStorage.setItem("cliente_username", d.username);
+                localStorage.setItem("cliente_nombre", d.firstname + " " + d.lastname);
+                localStorage.setItem("cliente_email", d.email || "Sin correo electrónico");
+                localStorage.setItem("cliente_foto", d.foto || "");
+                
+                // 📞 CORRECCIÓN 1: Cambiado 'data.phone' por 'd.phone'
+                localStorage.setItem("cliente_telefono", d.phone || "");
+                
+                // 📅 CORRECCIÓN 2: Añadida la línea que faltaba para la fecha de nacimiento
+                localStorage.setItem("cliente_birthdate", d.birthdate || "");
+
+                // Redirección al dashboard
+                window.location.href = "/cliente/perfil.html";
+            } catch (e) { 
+                Swal.fire({ 
+                    icon: 'error', 
+                    title: 'Control de Acceso', 
+                    text: e.message, 
+                    confirmButtonColor: '#dc2626',
+                    customClass: { popup: document.documentElement.classList.contains('dark') ? 'dark-mode' : 'light-mode' } 
+                });
+            }
+        }
+
+        // Variable global para retener el token de la petición en el navegador
+let tokenVerificacionActual = null;
+
+async function registrarCliente() {
+    // 1. Captura de datos del formulario ordinario
+    const username = document.getElementById("reg-username")?.value.trim();
+    const password = document.getElementById("reg-password")?.value.trim();
+    const firstname = document.getElementById("reg-firstname")?.value.trim();
+    const lastname = document.getElementById("reg-lastname")?.value.trim();
+    const birthdate = document.getElementById("reg-birthdate")?.value;
+    const phone = document.getElementById("reg-phone")?.value.trim() || "";
+    let email = document.getElementById("reg-email")?.value.trim() || "";
+
+    // Validaciones mandatorias
+    if (!username || !password || !firstname || !lastname || !birthdate) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Campos Obligatorios',
+            text: 'Por favor, completa todos los campos requeridos marcados con (*).',
+            confirmButtonColor: '#dc2626',
+            customClass: { popup: 'dark-mode' }
+        });
+        return;
+    }
+
+    // 🔒 ¡EL CANDADO QUE FALTABA!: Validación de longitud de la contraseña
+    if (password.length < 8) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Seguridad de la Cuenta',
+            text: 'La contraseña debe tener un mínimo de 8 caracteres para proteger tu perfil.',
+            confirmButtonColor: '#dc2626',
+            customClass: { popup: 'dark-mode' }
+        });
+        return;
+    }
+    // Control menor de edad
+    const noPoseeCorreo = document.getElementById("reg-esmenor")?.checked || false;
+    let representanteNombre = "";
+    let representanteApellido = "";
+
+    if (noPoseeCorreo) {
+        representanteNombre = document.getElementById("rep-txt-nombre")?.value.trim() || "";
+        representanteApellido = document.getElementById("rep-txt-apellido")?.value.trim() || "";
+        const representanteTelefono = document.getElementById("rep-txt-telefono")?.value.trim() || "";
+        const representanteEmail = document.getElementById("rep-txt-email")?.value.trim() || "";
+
+        if (!representanteNombre || !representanteApellido || !representanteTelefono || !representanteEmail) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Datos del Tutor Requeridos',
+                text: 'Para registrar a un menor de edad, es obligatorio completar todos los datos de su representante.',
+                confirmButtonColor: '#dc2626',
+                customClass: { popup: 'dark-mode' }
+            });
+            return;
+        }
+        email = representanteEmail; // El correo destino será el del tutor
+    } else {
+        if (!email) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Correo Requerido',
+                text: 'Por favor, ingresa tu correo electrónico para el registro.',
+                confirmButtonColor: '#dc2626',
+                customClass: { popup: 'dark-mode' }
+            });
+            return;
+        }
+    }
+
+    const payloadRegistro = {
+        username, password, email, firstname, lastname,
+        phone: noPoseeCorreo ? document.getElementById("rep-txt-telefono").value.trim() : phone,
+        birthdate,
+        avatar: typeof fotoCapturadaBase64 !== 'undefined' ? fotoCapturadaBase64 : null,
+        esMenor: noPoseeCorreo,
+        representante_nombre: representanteNombre,
+        representante_apellido: representanteApellido,
+        representante_telefono: noPoseeCorreo ? document.getElementById("rep-txt-telefono").value.trim() : '',
+        representante_email: noPoseeCorreo ? document.getElementById("rep-txt-email").value.trim() : ''
+    };
+
+    try {
+        // 🔄 Cargando visual: Informamos que estamos enviando el correo
+        Swal.fire({
+            title: 'Enviando código...',
+            text: `Estamos enviando un código de verificación a: ${email}`,
+            allowOutsideClick: false,
+            didOpen: () => { Swal.showLoading(); }
+        });
+
+        // Solicitud al Paso 1 de nuestro Backend
+        const responsePre = await fetch('/api/cliente/iniciar-verificacion', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payloadRegistro)
+        });
+
+        const dataPre = await responsePre.json();
+
+        if (!responsePre.ok) throw new Error(dataPre.error || "Fallo el envío de correo.");
+
+        // Guardamos el token retornado de Gizmo
+        tokenVerificacionActual = dataPre.token;
+
+        // 🔑 PASO ÚLTIMO: Desplegamos el modal interactivo para solicitar el código
+        solicitarCodigoEnPantalla(email);
+
+    } catch (e) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Error de Envío',
+            text: e.message,
+            confirmButtonColor: '#dc2626',
+            customClass: { popup: 'dark-mode' }
+        });
+    }
+}
+
+// 🎴 FUNCIÓN AUXILIAR PARA CONTROLAR LA INTERFAZ DEL CÓDIGO
+// 🎴 FUNCIÓN AUXILIAR PARA CONTROLAR LA INTERFAZ DEL CÓDIGO (CORREGIDA)
+function solicitarCodigoEnPantalla(correoDestino) {
+    Swal.fire({
+        title: 'Verifica tu Correo',
+        text: `Introduce el código de seguridad de 6 dígitos enviado a: ${correoDestino}`,
+        input: 'text',
+        inputAttributes: {
+            autocapitalize: 'off',
+            maxLength: 6,
+            placeholder: 'Ej: 123456',
+            style: 'text-align: center; font-size: 20px; letter-spacing: 4px; font-weight: bold;'
+        },
+        showCancelButton: true,
+        confirmButtonText: 'Verificar Cuenta',
+        cancelButtonText: 'Cancelar',
+        confirmButtonColor: '#10b981',
+        cancelButtonColor: '#6b7280',
+        allowOutsideClick: false,
+        customClass: { popup: 'dark-mode' },
+        showLoaderOnConfirm: true, // 🌟 Esto ya se encarga de mostrar la carga automáticamente
+        
+        preConfirm: async (codigoIngresado) => {
+            if (!codigoIngresado || codigoIngresado.trim().length < 4) {
+                Swal.showValidationMessage('Por favor, introduce un código válido.');
+                return false;
+            }
+            try {
+                // 🧼 COMENTADO/ELIMINADO: Swal.showLoading(); <-- ESTA LÍNEA SE QUITÓ PARA EVITAR EL BUG DEL DOBLE INTENTO
+
+                const responseVerify = await fetch('/api/cliente/confirmar-codigo', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        token: tokenVerificacionActual,
+                        code: codigoIngresado.trim()
+                    })
+                });
+
+                const dataVerify = await responseVerify.json();
+
+                if (!responseVerify.ok) {
+                    if (dataVerify.error === "CÓDIGO_ERRONEO") {
+                        Swal.showValidationMessage('El código ingresado no es válido. Por favor, ingresa el código correcto.');
+                        return false;
+                    }
+                    throw new Error(dataVerify.error || "Error al validar.");
+                }
+
+                return dataVerify;
+
+            } catch (err) {
+                Swal.showValidationMessage(`Error: ${err.message}`);
+                return false;
+            }
+        }
+    }).then((result) => {
+        // 🎉 Si el preConfirm terminó con éxito, saltamos a la alerta de victoria final
+        if (result.isConfirmed && result.value?.success) {
+            Swal.fire({
+                icon: 'success',
+                title: '¡Registro Exitoso!',
+                text: `El jugador ${result.value.username} ha sido verificado y creado correctamente.`,
+                confirmButtonColor: '#10b981',
+                customClass: { popup: 'dark-mode' }
+            });
+
+            // 🧼 LIMPIEZA TOTAL DE FORMULARIO TRAS ÉXITO
+            if (typeof resetearFoto === "function") resetearFoto();
+            if (typeof conmutarVista === "function") conmutarVista(false); // Retorna al login limpio
+
+            if (document.getElementById("reg-firstname")) document.getElementById("reg-firstname").value = "";
+            if (document.getElementById("reg-lastname")) document.getElementById("reg-lastname").value = "";
+            if (document.getElementById("reg-username")) document.getElementById("reg-username").value = "";
+            if (document.getElementById("reg-password")) document.getElementById("reg-password").value = "";
+            if (document.getElementById("reg-birthdate")) document.getElementById("reg-birthdate").value = "";
+            if (document.getElementById("reg-phone")) document.getElementById("reg-phone").value = "";
+            if (document.getElementById("reg-email")) document.getElementById("reg-email").value = "";
+
+            if (document.getElementById("rep-txt-nombre")) document.getElementById("rep-txt-nombre").value = "";
+            if (document.getElementById("rep-txt-apellido")) document.getElementById("rep-txt-apellido").value = "";
+            if (document.getElementById("rep-txt-telefono")) document.getElementById("rep-txt-telefono").value = "";
+            if (document.getElementById("rep-txt-email")) document.getElementById("rep-txt-email").value = "";
+
+            const chkEsMenor = document.getElementById("reg-esmenor");
+            if (chkEsMenor) {
+                chkEsMenor.checked = false;
+                if (typeof evaluarFlujoRepresentante === "function") evaluarFlujoRepresentante();
+            }
+            tokenVerificacionActual = null; // Reseteamos el token global
+        }
+    });
+}
+    </script>
+</body>
+</html>

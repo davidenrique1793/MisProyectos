@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Administrativo - Arena Panter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: { 
+                    colors: { 
+                        panterRed: '#dc2626', 
+                        panterDark: '#0a0a0a', 
+                        panterCard: '#171717',
+                        panterLight: '#f8fafc' 
+                    } 
+                }
+            }
+        }
+    </script>
+    <style>
+        body { transition: background-color 0.3s ease, color 0.3s ease; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b91c1c; }
+        
+        .dark-mode { background: #171717 !important; border: 1px solid rgba(220, 38, 38, 0.4) !important; color: #fff !important; }
+        .toggle-pass-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 2px;
+            color: #9ca3af;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .toggle-pass-btn:hover { color: #dc2626; }
+    </style>
+</head>
+<body class="bg-panterLight dark:bg-panterDark text-gray-900 dark:text-gray-100 font-sans min-h-screen flex items-center justify-center p-4 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9InJnYmEoMjIwLCAzOCwgMzgsIDAuMDUpIi8+PC9zdmc+')]">
+
+    <div class="bg-white dark:bg-panterCard border-t-4 border-panterRed p-8 rounded-2xl shadow-2xl max-w-md w-full relative overflow-hidden transition-all duration-300">
+        
+        <div class="flex justify-center mb-4 h-24">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjBCr4SoFHOfVJoy6iIjkAbao5Kza3IhhrOQ&s" alt="Arena Panter" class="h-full object-contain block dark:hidden drop-shadow-md transition-all duration-300">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.dt_DKgpz1FpWTQnE6CWKIQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Arena Panter" class="h-full object-contain hidden dark:block drop-shadow-md transition-all duration-300">
+        </div>
+
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-black text-gray-900 dark:text-white uppercase tracking-wider">Arena Panter</h2>
+            <div class="inline-block bg-panterRed/10 border border-panterRed/20 text-panterRed font-mono font-black text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full mt-1.5">
+                Panel Manager
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wide mt-3">Ingresa credenciales de administrador</p>
+        </div>
+
+        <form onsubmit="loginManager(event)" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1 tracking-wider">Usuario Manager</label>
+                <input type="text" id="manager-username" required placeholder="Ej: Administrador" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-850 rounded-xl px-4 py-3 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm font-medium">
+            </div>
+            
+            <div>
+                <div class="flex justify-between items-center mb-1">
+                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Contraseña de Seguridad</label>
+                    <button type="button" onclick="abrirRecuperarPassword()" class="text-[10px] font-black text-panterRed hover:underline bg-transparent border-none cursor-pointer uppercase tracking-wider">¿Olvidaste tu clave?</button>
+                </div>
+                <div class="relative">
+                    <input type="password" id="manager-password" required placeholder="••••••••" class="w-full bg-gray-50 dark:bg-gray-950 border border-gray-300 dark:border-gray-850 rounded-xl px-4 py-3 pr-10 text-gray-900 dark:text-gray-200 focus:outline-none focus:border-panterRed focus:ring-1 focus:ring-panterRed transition-all text-sm">
+                    <button type="button" onclick="togglePasswordVisibility('manager-password')" class="toggle-pass-btn">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </button>
+                </div>
+            </div>
+            
+            <button type="submit" class="w-full bg-panterRed hover:bg-red-700 text-white font-black py-3.5 rounded-xl transition-all cursor-pointer uppercase text-xs tracking-widest shadow-lg shadow-red-500/25 mt-2 active:scale-[0.98]">
+                Autenticar Administrador
+            </button>
+        </form>
+
+        <div class="text-center pt-5 mt-4 border-t border-gray-100 dark:border-gray-850">
+            <p class="text-[10px] font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wider">
+                🔒 Sistema de seguridad interno • Gizmo Manager Integrado
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Token global para retener la sesión de recuperación administrativa
+        let tokenRecuperacionManager = null;
+
+        function togglePasswordVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            const btn = input.parentElement.querySelector('.toggle-pass-btn');
+            if (!input || !btn) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"/></svg>';
+            } else {
+                input.type = 'password';
+                btn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>';
+            }
+        }
+
+        async function loginManager(event) {
+            event.preventDefault();
+            const username = document.getElementById("manager-username").value.trim();
+            const password = document.getElementById("manager-password").value;
+
+            if(!username || !password) {
+                Swal.fire({ 
+                    icon: 'warning', 
+                    title: 'Campos Incompletos', 
+                    text: 'Por favor, introduce tus credenciales de mánager.', 
+                    confirmButtonColor: '#dc2626',
+                    customClass: { popup: 'dark-mode' }
+                });
+                return;
+            }
+
+            try {
+                Swal.fire({
+                    title: 'Autenticando...',
+                    allowOutsideClick: false,
+                    didOpen: () => { Swal.showLoading(); }
+                });
+
+                const response = await fetch('/api/manager/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || "Credenciales administrativas incorrectas.");
+                
+                // Guardamos la sesión de la tabla de Supabase
+                localStorage.setItem("manager_token", data.token || data.id);
+                localStorage.setItem("manager_id", data.id);
+                localStorage.setItem("manager_username", data.username);
+                localStorage.setItem("manager_role", data.role || "SuperAdmin");
+
+                window.location.href = "/manager/dashboard.html";
+
+            } catch (e) { 
+                Swal.fire({ 
+                    icon: 'error', 
+                    title: 'Fallo de Autenticación', 
+                    text: e.message, 
+                    confirmButtonColor: '#dc2626',
+                    customClass: { popup: 'dark-mode' }
+                });
+            }
+        }
+
+        // =========================================================================
+        // 🔄 FLUJO DE RECUPERACIÓN INTERACTIVO CON CORREO OTP
+        // =========================================================================
+
+        // Paso 1: Pedir correo administrativo y llamar al backend
+        function abrirRecuperarPassword() {
+            Swal.fire({
+                title: 'Recuperar Clave',
+                text: 'Introduce el correo electrónico del Administrador maestro para enviarte un código de seguridad:',
+                input: 'email',
+                inputPlaceholder: 'ejemplo@arenapanter.com',
+                showCancelButton: true,
+                confirmButtonText: 'Enviar Código',
+                cancelButtonText: 'Cancelar',
+                confirmButtonColor: '#dc2626',
+                cancelButtonColor: '#4b5563',
+                customClass: { popup: 'dark-mode' },
+                showLoaderOnConfirm: true,
+                preConfirm: async (emailIngresado) => {
+                    if (!emailIngresado) {
+                        Swal.showValidationMessage('El correo electrónico es mandatorio.');
+                        return false;
+                    }
+                    try {
+                        const r = await fetch('/api/manager/recuperar-password', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ email: emailIngresado.trim() })
+                        });
+                        const d = await r.json();
+                        if (!r.ok) throw new Error(d.error || "Error al solicitar el código.");
+                        
+                        tokenRecuperacionManager = d.token;
+                        return emailIngresado.trim();
+                    } catch (err) {
+                        Swal.showValidationMessage(`Error: ${err.message}`);
+                        return false;
+                    }
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Si el correo existía en Supabase, saltamos al Paso 2
+                    solicitarCodigoYNuevaPassword(result.value);
+                }
+            });
+        }
+
+        // Paso 2: Modal combinado para ingresar el OTP de 6 dígitos y la nueva contraseña
+        function solicitarCodigoYNuevaPassword(correoDestino) {
+            Swal.fire({
+                title: 'Restablecer Contraseña',
+                text: `Introduce el código enviado a ${correoDestino} junto con tu nueva clave administrativa:`,
+                html: `
+                    <input type="text" id="otp-code" class="swal2-input font-mono tracking-widest text-center" maxlength="6" placeholder="Código de 6 dígitos" style="font-size: 20px;">
+                    <div style="position:relative; display:inline-block; width:100%;">
+                        <input type="password" id="new-password" class="swal2-input text-center" placeholder="Nueva Contraseña (Mínimo 8 caracteres)" style="width:100%; box-sizing:border-box; padding-right:50px;">
+                        <button type="button" onclick="togglePasswordVisibility('new-password')" class="toggle-pass-btn" style="position:absolute; right:12px; top:50%; transform:translateY(-50%);">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </button>
+                    </div>
+                    <div style="position:relative; display:inline-block; width:100%;">
+                        <input type="password" id="confirm-password" class="swal2-input text-center" placeholder="Confirmar Nueva Contraseña" style="width:100%; box-sizing:border-box; padding-right:50px;">
+                        <button type="button" onclick="togglePasswordVisibility('confirm-password')" class="toggle-pass-btn" style="position:absolute; right:12px; top:50%; transform:translateY(-50%);">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </button>
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'Modificar Clave',
+                cancelButtonText: 'Cancelar',
+                confirmButtonColor: '#10b981',
+                cancelButtonColor: '#4b5563',
+                allowOutsideClick: false,
+                customClass: { popup: 'dark-mode' },
+                showLoaderOnConfirm: true,
+                preConfirm: async () => {
+                    const code = document.getElementById('otp-code').value.trim();
+                    const newPassword = document.getElementById('new-password').value;
+                    const confirmPassword = document.getElementById('confirm-password').value;
+
+                    if (!code || code.length < 4) {
+                        Swal.showValidationMessage('Por favor, introduce el código de verificación.');
+                        return false;
+                    }
+                    if (!newPassword || newPassword.length < 8) {
+                        Swal.showValidationMessage('La nueva contraseña debe tener mínimo 8 caracteres.');
+                        return false;
+                    }
+                    if (newPassword !== confirmPassword) {
+                        Swal.showValidationMessage('Las contraseñas ingresadas no coinciden.');
+                        return false;
+                    }
+
+                    try {
+                        const response = await fetch('/api/manager/confirmar-recuperacion', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                token: tokenRecuperacionManager,
+                                code: code,
+                                newPassword: newPassword
+                            })
+                        });
+                        const data = await response.json();
+                        if (!response.ok) throw new Error(data.error || "Fallo la sincronización del cambio.");
+
+                        return true;
+                    } catch (err) {
+                        Swal.showValidationMessage(`Error: ${err.message}`);
+                        return false;
+                    }
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: '¡Clave Modificada!',
+                        text: 'La contraseña administrativa ha sido actualizada en Supabase con éxito.',
+                        confirmButtonColor: '#10b981',
+                        customClass: { popup: 'dark-mode' }
+                    });
+                    tokenRecuperacionManager = null; // Reseteamos el token
+                }
+            });
+        }
+    </script>
+</body>
+</html>

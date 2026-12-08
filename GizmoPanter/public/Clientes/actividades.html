@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividades Diarias - Arena Panter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        (function () {
+            const temaGuardado = localStorage.getItem("theme") || "dark";
+            if (temaGuardado === "dark") {
+                document.documentElement.classList.add("dark");
+            } else {
+                document.documentElement.classList.remove("dark");
+            }
+        })();
+    </script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: { 
+                    colors: { 
+                        panterRed: '#dc2626', 
+                        panterDark: '#0b0f19', 
+                        panterLight: '#dc2626'
+                    } 
+                }
+            }
+        }
+    </script>
+    <style>
+        body { transition: background-color 0.3s ease, color 0.3s ease; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #ffffff; border-radius: 4px; }
+        .dark ::-webkit-scrollbar-thumb { background: #dc2626; }
+
+        .dark-mode { background: #111827 !important; border: 1px solid rgba(220, 38, 38, 0.4) !important; color: #fff !important; }
+        .light-mode { background: #ffffff !important; border: 1px solid rgba(220, 38, 38, 0.2) !important; color: #000 !important; }
+
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(220, 38, 38, 0.4); border-radius: 2px; }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-card-in { animation: fadeSlideUp 0.35s ease-out both; }
+
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: scale(0.92) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-gaming { animation: modalSlideIn 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 8px rgba(220, 38, 38, 0.3), inset 0 0 8px rgba(220, 38, 38, 0.05); }
+            50% { box-shadow: 0 0 16px rgba(220, 38, 38, 0.5), inset 0 0 12px rgba(220, 38, 38, 0.1); }
+        }
+        .glow-pulse { animation: glowPulse 2s ease-in-out infinite; }
+
+        html:not(.dark) .header-btn { background: rgba(0,0,0,0.7) !important; }
+    </style>
+</head>
+<body class="bg-panterLight dark:bg-panterDark text-gray-900 dark:text-gray-100 font-sans min-h-screen relative p-3 sm:p-4 md:p-6 overflow-x-hidden flex flex-col justify-between">
+
+    <div class="absolute inset-0 pointer-events-none z-0">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="circuit-light" width="250" height="250" patternUnits="userSpaceOnUse">
+                    <g fill="none" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M 10 10 L 90 10 L 130 50 L 130 110 L 110 130 L 10 130 Z" />
+                        <path d="M 20 20 L 80 20 L 110 50 L 110 100 L 90 120 L 20 120" />
+                        <path d="M 150 10 L 190 50 L 190 150 L 150 190" />
+                        <path d="M 10 150 L 50 190 L 120 190" />
+                        <path d="M 50 50 L 50 90 L 70 110" />
+                        <circle cx="90" cy="10" r="3" fill="rgba(255, 255, 255, 0.2)" />
+                        <circle cx="130" cy="50" r="3" fill="rgba(255, 255, 255, 0.2)" />
+                    </g>
+                </pattern>
+                <pattern id="circuit-dark" width="250" height="250" patternUnits="userSpaceOnUse">
+                    <g fill="none" stroke="rgba(220, 38, 38, 0.15)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M 10 10 L 90 10 L 130 50 L 130 110 L 110 130 L 10 130 Z" />
+                        <path d="M 20 20 L 80 20 L 110 50 L 110 100 L 90 120 L 20 120" />
+                        <path d="M 150 10 L 190 50 L 190 150 L 150 190" />
+                        <path d="M 10 150 L 50 190 L 120 190" />
+                        <circle cx="90" cy="10" r="3" fill="rgba(220, 38, 38, 0.3)" />
+                        <circle cx="130" cy="50" r="3" fill="rgba(220, 38, 38, 0.3)" />
+                    </g>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#circuit-light)" class="block dark:hidden" />
+            <rect width="100%" height="100%" fill="url(#circuit-dark)" class="hidden dark:block" />
+        </svg>
+    </div>
+
+    <div class="max-w-4xl mx-auto min-h-[92vh] flex flex-col justify-between gap-4 sm:gap-6 relative z-10 w-full">
+        
+        <header class="flex flex-row justify-between items-center w-full p-2 sm:p-4 bg-gray-900/20 backdrop-blur-sm rounded-2xl border border-white/5 gap-3">
+            <div class="flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
+                <div class="h-10 w-10 sm:h-12 sm:w-12 bg-gray-900 border-2 border-white/10 p-0.5 rounded-full shadow-2xl flex items-center justify-center overflow-hidden flex-shrink-0">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjBCr4SoFHOfVJoy6iIjkAbao5Kza3IhhrOQ&s" class="h-full w-full object-cover rounded-full" alt="Logo">
+                </div>
+                <div class="flex flex-col leading-tight min-w-0">
+                    <span class="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-panterRed leading-none">Arena Panter</span>
+                    <span class="text-[10px] sm:text-xs font-bold text-gray-300 dark:text-gray-200 leading-tight">ACTIVIDADES DIARIAS</span>
+                </div>
+            </div>
+
+            <div class="flex flex-row items-center gap-1.5 sm:gap-2 flex-shrink-0">
+                <button onclick="toggleTheme()" class="header-btn bg-gray-900 border border-white/10 p-2 text-white rounded-xl hover:border-panterRed transition-all shadow-md flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0" title="Cambiar Tema">
+                    <svg id="theme-icon" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </button>
+                <button onclick="window.location.href='/cliente/perfil.html'" class="header-btn bg-gray-900 border border-white/10 p-2 text-white rounded-xl hover:border-panterRed transition-all shadow-md flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0" title="Volver al Panel">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5 text-panterRed" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <main id="grid-misiones" class="flex-1 my-2 sm:my-4 space-y-6">
+            <p class="text-center text-gray-400 dark:text-white/50 font-mono uppercase text-sm py-10">Cargando misiones asignadas para hoy...</p>
+        </main>
+
+        <footer class="w-full flex flex-col sm:flex-row items-center justify-between p-3.5 sm:p-4 rounded-2xl bg-white/90 dark:bg-gray-900/95 shadow-2xl backdrop-blur-sm border border-white/10 gap-3 text-center sm:text-left">
+            <div class="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 font-bold tracking-wide">
+                Sincronizado con el Servidor Central de <span class="text-panterRed font-black uppercase">Arena Panter</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="https://instagram.com/arenapanter" target="_blank" class="relative group/ig">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 text-white rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:rotate-3 shadow-lg shadow-pink-500/30 p-2">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </div>
+                    <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-white dark:border-gray-900"></span>
+                </a>
+                <div class="flex flex-col items-start">
+                    <span class="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider leading-none">Síguenos</span>
+                    <span class="text-[11px] sm:text-xs font-black uppercase tracking-wider text-gray-800 dark:text-gray-200">@ArenaPanter</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="modal-encuesta" class="fixed inset-0 bg-gray-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 hidden z-50">
+        <div class="bg-gray-900 border border-white/10 p-5 sm:p-6 rounded-2xl max-w-md w-full shadow-2xl relative modal-gaming glow-pulse mx-2">
+            <button onclick="cerrarEncuesta()" class="absolute top-3 right-3 w-7 h-7 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h3 class="text-lg font-black text-white uppercase mb-2">Cuestionario de Feedback</h3>
+            <p class="text-xs text-gray-400 mb-4">Tu opinión nos ayuda a darte la mejor experiencia gamer.</p>
+            
+            <input type="hidden" id="encuesta-mision-id">
+            <div id="contenedor-preguntas" class="space-y-4 max-h-[50vh] overflow-y-auto pr-1 custom-scroll"></div>
+
+            <div class="flex gap-2 mt-6">
+                <button onclick="cerrarEncuesta()" class="w-1/3 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-400 hover:text-white font-bold py-2.5 rounded-xl uppercase text-xs transition-all">Cancelar</button>
+                <button onclick="enviarEncuestaBackend()" class="w-2/3 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 rounded-xl uppercase text-xs shadow-md shadow-emerald-600/20">Enviar Respuestas</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-foto" class="fixed inset-0 bg-gray-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 hidden z-50">
+        <div class="bg-gray-900 border border-white/10 p-5 sm:p-6 rounded-2xl max-w-md w-full shadow-2xl relative modal-gaming glow-pulse mx-2">
+            <button onclick="cerrarFoto()" class="absolute top-3 right-3 w-7 h-7 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h3 class="text-lg font-black text-white uppercase mb-2">Captura tu Momento Panter</h3>
+            <div class="bg-amber-500/10 border border-amber-500/20 text-amber-400 p-3 rounded-xl text-xs font-bold leading-relaxed mb-4">
+                ADVERTENCIA LEGAL: Al subir esta foto, otorgas consentimiento para utilizar la imagen en redes oficiales.
+            </div>
+
+            <input type="hidden" id="foto-mision-id">
+            <div class="space-y-4">
+                <div class="border-2 border-dashed border-white/10 rounded-2xl p-4 text-center relative bg-white/5">
+                    <input type="file" id="input-archivo-foto" accept="image/*" capture="user" class="absolute inset-0 opacity-0 cursor-pointer" onchange="previsualizarFotoMision(event)">
+                    <div id="preview-placeholder">
+                        <svg class="w-10 h-10 mx-auto mb-2 text-gray-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"></path></svg>
+                        <span class="text-xs font-bold uppercase text-gray-500">Presiona aquí para activar la cámara</span>
+                    </div>
+                    <img id="img-preview-mision" class="max-h-48 mx-auto rounded-xl hidden shadow-md">
+                </div>
+            </div>
+
+            <div class="flex gap-2 mt-6">
+                <button onclick="cerrarFoto()" class="w-1/2 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-400 hover:text-white font-bold py-2.5 rounded-xl uppercase text-xs transition-all">Cancelar</button>
+                <button onclick="enviarFotoBackend()" class="w-1/2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl uppercase text-xs shadow-md shadow-emerald-600/20">Subir y Reclamar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const userId = localStorage.getItem("cliente_id");
+        let fotoMisionBase64 = null;
+        
+        let misionesVigentesLocales = []; 
+        let preguntasDelCuestionarioActivo = [];
+
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const iconEl = document.getElementById("theme-icon");
+            if (!htmlEl || !iconEl) return;
+
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                iconEl.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>`;
+                localStorage.setItem("theme", "light");
+            } else {
+                htmlEl.classList.add('dark');
+                iconEl.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>`;
+                localStorage.setItem("theme", "dark");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const temaGuardado = localStorage.getItem("theme") || "dark";
+            const iconEl = document.getElementById("theme-icon");
+            if (temaGuardado === "dark") {
+                document.documentElement.classList.add("dark");
+                if (iconEl) iconEl.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>';
+            } else {
+                document.documentElement.classList.remove("dark");
+                if (iconEl) iconEl.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>';
+            }
+            if (!userId) { window.location.href = "/cliente/login.html"; return; }
+            cargarMisionesDelDia();
+        });
+
+        function generarHTMLMision(m, idx, diasSemana, diaHoy, hoyLocal) {
+            let btnHTML = "";
+            let iconoSvg = "";
+            let opacidadClase = "opacity-100";
+            let badgeHTML = `<span class="inline-block text-[10px] font-black font-mono tracking-widest bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 px-2 py-0.5 rounded-md uppercase">+${m.recompensa_minutos} MIN GRATIS</span>`;
+            let clickAccion = "";
+            let btnClase = "";
+
+            if (m.tipo === 'encuesta') iconoSvg = '<svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>';
+            else if (m.tipo === 'foto') iconoSvg = '<svg class="w-5 h-5 text-pink-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"></path></svg>';
+            else if (m.tipo === 'enlace') iconoSvg = '<svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m9.86-2.813a4.5 4.5 0 00-1.242-7.244l-4.5-4.5a4.5 4.5 0 00-6.364 6.364L4.34 8.374"></path></svg>';
+            else iconoSvg = '<svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"></path></svg>';
+
+            const fechaMisionLocal = m.fecha_inicio ? m.fecha_inicio.split('T')[0] : null;
+
+            if (m.completada) {
+                opacidadClase = "opacity-55 scale-[0.98] grayscale-[30%]";
+                if (m.es_repetible) {
+                    btnHTML = `REANUDAR PROXIMO ${diasSemana[m.dia_semana].toUpperCase()}`;
+                    badgeHTML = `<span class="inline-block text-[10px] font-black font-mono tracking-widest bg-purple-500/10 text-purple-400 border border-purple-500/20 px-2 py-0.5 rounded-md uppercase">SE DESBLOQUEA EL PROXIMO ${diasSemana[m.dia_semana].toUpperCase()}</span>`;
+                } else {
+                    btnHTML = `COMPLETADA EXCELENTE`;
+                    badgeHTML = `<span class="inline-block text-[10px] font-black font-mono tracking-widest bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-md uppercase">RECOMPENSA RECLAMADA</span>`;
+                }
+                btnClase = "bg-white/5 text-gray-500 dark:text-emerald-400 border border-white/10 dark:border-emerald-500/30 cursor-not-allowed";
+            } 
+            else if (fechaMisionLocal && fechaMisionLocal > hoyLocal) {
+                const partes = fechaMisionLocal.split('-');
+                const fechaLegible = `${partes[2]}/${partes[1]}/${partes[0]}`;
+                opacidadClase = "opacity-75 border-dashed";
+                btnHTML = `INICIA EL ${fechaLegible}`;
+                btnClase = "bg-white/5 text-gray-500 dark:text-gray-500 border border-white/10 dark:border-gray-700 cursor-not-allowed font-bold";
+                badgeHTML = `<span class="inline-block text-[10px] font-black font-mono tracking-widest bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-md uppercase">APERTURA: ${fechaLegible}</span>`;
+            }
+            else if (m.es_repetible && ((m.dia_semana < diaHoy && m.dia_semana !== 0) || (diaHoy === 0 && m.dia_semana !== 0))) {
+                opacidadClase = "opacity-40 scale-[0.98] grayscale";
+                btnHTML = `ACTIVACION EN ESPERA`;
+                badgeHTML = `<span class="inline-block text-[10px] font-black font-mono tracking-widest bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2 py-0.5 rounded-md uppercase">SE VOLVERA A ACTIVAR EL PROXIMO ${diasSemana[m.dia_semana].toUpperCase()}</span>`;
+                btnClase = "bg-white/5 text-gray-500 dark:text-gray-500 border border-white/10 dark:border-transparent cursor-not-allowed line-through";
+            } 
+            else if (m.dia_semana > diaHoy && diaHoy !== 0) {
+                opacidadClase = "opacity-75 border-dashed";
+                btnHTML = `DISPONIBLE EL ${diasSemana[m.dia_semana].toUpperCase()}`;
+                btnClase = "bg-white/5 text-gray-500 dark:text-gray-500 border border-white/10 dark:border-gray-700 cursor-not-allowed font-bold";
+                badgeHTML = `<span class="inline-block text-[10px] font-black font-mono tracking-widest bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-md uppercase">PROXIMAMENTE</span>`;
+            } 
+            else {
+                clickAccion = `onclick="abrirMision(${m.id}, '${m.tipo}', '${m.url_enlace}')"`;
+                btnClase = "bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white shadow-lg shadow-orange-500/20 animate-pulse cursor-pointer";
+                if (m.tipo === 'encuesta') btnHTML = `RESPONDER CUESTIONARIO`;
+                if (m.tipo === 'foto') btnHTML = `TOMAR FOTO EN LOCAL`;
+                if (m.tipo === 'enlace') btnHTML = `VER PUBLICACION`;
+            }
+
+            return `
+                <div class="bg-gray-900/40 border border-white/5 p-4 sm:p-5 rounded-xl sm:rounded-2xl shadow-xl flex flex-col justify-between h-48 relative transition-all duration-300 hover:border-panterRed/30 ${opacidadClase} animate-card-in" style="animation-delay: ${0.05 * idx}s">
+                    <span class="absolute top-3 right-4 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400 bg-white/5 border border-white/5 px-2 py-0.5 rounded-md">
+                        ${diasSemana[m.dia_semana]}
+                    </span>
+                    <div class="flex items-start gap-3 sm:gap-4 mt-2">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0">
+                            ${iconoSvg}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-black text-white uppercase truncate text-sm sm:text-base mb-1 pr-16">${m.titulo}</h4>
+                            ${badgeHTML}
+                        </div>
+                    </div>
+                    <button ${clickAccion} class="w-full py-2.5 rounded-xl font-mono font-black text-[10px] sm:text-xs uppercase tracking-wider transition-all mt-4 ${btnClase}">
+                        ${btnHTML}
+                    </button>
+                </div>`;
+        }
+
+        async function cargarMisionesDelDia() {
+            try {
+                const r = await fetch(`/api/cliente/misiones-disponibles/${userId}`);
+                const data = await r.json();
+                if (!data.success) throw new Error();
+
+                misionesVigentesLocales = data.misiones || [];
+
+                const grid = document.getElementById("grid-misiones");
+                grid.innerHTML = "";
+                if (misionesVigentesLocales.length === 0) {
+                    grid.innerHTML = `<div class="text-center py-10 bg-gray-900/40 border border-white/5 rounded-2xl"><p class="text-sm font-bold font-mono text-gray-400 uppercase">No hay actividades programadas en la semana.</p></div>`;
+                    return;
+                }
+
+                const diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+                const diaHoy = data.dia_actual; 
+                const d = new Date();
+                const hoyLocal = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+                let pendientesHTML = "";
+                let completadasHTML = "";
+                let pendientesCount = 0;
+                let completadasCount = 0;
+
+                misionesVigentesLocales.forEach((m, idx) => {
+                    if (m.hasOwnProperty('activa') && m.activa === false) return;
+
+                    if (m.completada) {
+                        completadasHTML += generarHTMLMision(m, completadasCount, diasSemana, diaHoy, hoyLocal);
+                        completadasCount++;
+                    } else {
+                        pendientesHTML += generarHTMLMision(m, pendientesCount, diasSemana, diaHoy, hoyLocal);
+                        pendientesCount++;
+                    }
+                });
+
+                if (pendientesCount === 0 && completadasCount === 0) {
+                    grid.innerHTML = `<div class="text-center py-10 bg-gray-900/40 border border-white/5 rounded-2xl"><p class="text-sm font-bold font-mono text-gray-400 uppercase">No hay actividades vigentes el dia de hoy.</p></div>`;
+                    return;
+                }
+
+                if (pendientesCount > 0) {
+                    grid.innerHTML += `
+                        <div>
+                            <div class="flex items-center gap-2 mb-3 px-1">
+                                <div class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></div>
+                                <h3 class="text-xs font-black uppercase tracking-widest text-amber-400">Pendientes (${pendientesCount})</h3>
+                                <div class="flex-1 h-px bg-amber-500/20"></div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                                ${pendientesHTML}
+                            </div>
+                        </div>`;
+                }
+
+                if (completadasCount > 0) {
+                    grid.innerHTML += `
+                        <div>
+                            <div class="flex items-center gap-2 mb-3 px-1">
+                                <div class="w-2.5 h-2.5 rounded-full bg-emerald-500"></div>
+                                <h3 class="text-xs font-black uppercase tracking-widest text-emerald-400">Completadas (${completadasCount})</h3>
+                                <div class="flex-1 h-px bg-emerald-500/20"></div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                                ${completadasHTML}
+                            </div>
+                        </div>`;
+                }
+            } catch (e) { console.error("Error cargando el cronograma semanal:", e); }
+        }
+
+        function abrirMision(id, tipo, url) {
+            const isDark = document.documentElement.classList.contains('dark');
+            const popTheme = isDark ? 'dark-mode' : 'light-mode';
+
+            if (tipo === 'encuesta') {
+                document.getElementById("encuesta-mision-id").value = id;
+                cargarPreguntasEncuesta(id);
+            } else if (tipo === 'foto') {
+                document.getElementById("foto-mision-id").value = id;
+                fotoMisionBase64 = null;
+                document.getElementById("img-preview-mision").classList.add("hidden");
+                document.getElementById("preview-placeholder").classList.remove("hidden");
+                document.getElementById("input-archivo-foto").value = "";
+                document.getElementById("modal-foto").classList.remove("hidden");
+            } else if (tipo === 'enlace') {
+                Swal.fire({
+                    title: 'Verificacion de Actividad',
+                    html: `Se abrira el enlace de la publicacion en tu dispositivo.<br><br><b>REGLA PANTER:</b> Explora la publicacion por al menos <b>30 segundos</b>. Al regresar a esta pestana, podras presionar el boton para reclamar tu premio.`,
+                    icon: 'info',
+                    showCancelButton: true,
+                    confirmButtonText: 'ABRIR PUBLICACION',
+                    confirmButtonColor: '#dc2626',
+                    cancelButtonText: 'CANCELAR',
+                    customClass: { popup: popTheme }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.open(url, '_blank');
+                        let tiempoRestante = 30; 
+                        Swal.fire({
+                            title: 'Validando publicacion...',
+                            html: `
+                                <div class="text-sm space-y-3">
+                                    <p class="text-gray-600 dark:text-gray-300">Por favor interactua con la publicacion externa de la Arena.</p>
+                                    <p class="text-xs text-gray-400">Tiempo de espera requerido: <b id="segundos-espera" class="text-amber-500 font-mono text-base">${tiempoRestante}s</b></p>
+                                    <div class="pt-2">
+                                        <button id="btn-reclamar-tiempo" disabled class="w-full py-3 rounded-xl bg-white/5 text-gray-500 dark:text-gray-500 font-black uppercase text-xs tracking-wider cursor-not-allowed border border-white/10 dark:border-gray-700 transition-all">
+                                            Verificando tiempo minimo...
+                                        </button>
+                                    </div>
+                                </div>`,
+                            allowOutsideClick: false,
+                            allowEscapeKey: false,
+                            showConfirmButton: false,
+                            customClass: { popup: popTheme },
+                            didOpen: () => {
+                                const contadorInterval = setInterval(() => {
+                                    tiempoRestante--;
+                                    const lblSegundos = document.getElementById("segundos-espera");
+                                    if (lblSegundos) lblSegundos.innerText = tiempoRestante + "s";
+                                    if (tiempoRestante <= 0) {
+                                        clearInterval(contadorInterval);
+                                        const btnReclamar = document.getElementById("btn-reclamar-tiempo");
+                                        if (btnReclamar) {
+                                            btnReclamar.innerText = "RECLAMAR MI TIEMPO AHORA";
+                                            btnReclamar.removeAttribute("disabled");
+                                            btnReclamar.className = "w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black uppercase text-xs tracking-wider shadow-lg shadow-emerald-500/20 cursor-pointer transition-all";
+                                            btnReclamar.onclick = async () => {
+                                                Swal.showLoading();
+                                                try {
+                                                    const r = await fetch('/api/cliente/misiones/completar-enlace', {
+                                                        method: 'POST',
+                                                        headers: { 'Content-Type': 'application/json' },
+                                                        body: JSON.stringify({ userId, misionId: id })
+                                                    });
+                                                    const d = await r.json();
+                                                    if(!r.ok) throw new Error(d.error);
+                                                    Swal.fire({ icon: 'success', title: 'Mision Lograda!', text: 'El tiempo se ha inyectado correctamente a tu cuenta de Gizmo.', confirmButtonColor: '#10b981', customClass: { popup: popTheme } });
+                                                    cargarMisionesDelDia();
+                                                } catch(err) { Swal.fire({ icon: 'error', title: 'Fallo de facturacion', text: err.message, customClass: { popup: popTheme } }); }
+                                            };
+                                        }
+                                    }
+                                }, 1000);
+                            }
+                        });
+                    }
+                });
+            }
+        }
+
+        async function cargarPreguntasEncuesta(misionId) {
+            try {
+                const actividadSeleccionada = misionesVigentesLocales.find(m => m.id === misionId);
+                console.log("Actividad Seleccionada en Frontend:", actividadSeleccionada);
+
+                preguntasDelCuestionarioActivo = [];
+
+                const encuestaData = actividadSeleccionada?.encuestas;
+                const preguntasRaw = encuestaData?.preguntas || null;
+
+                if (preguntasRaw) {
+                    if (typeof preguntasRaw === 'string') {
+                        try {
+                            preguntasDelCuestionarioActivo = JSON.parse(preguntasRaw);
+                        } catch (jsonErr) {
+                            console.error("Error de parseo manual en string JSONB:", jsonErr);
+                        }
+                    } else if (Array.isArray(preguntasRaw)) {
+                        preguntasDelCuestionarioActivo = preguntasRaw;
+                    }
+                }
+
+                const contenedor = document.getElementById("contenedor-preguntas");
+                contenedor.innerHTML = "";
+
+                if (!preguntasDelCuestionarioActivo || preguntasDelCuestionarioActivo.length === 0) {
+                    contenedor.innerHTML = `<p class="text-xs text-amber-400 font-bold uppercase text-center py-6">No hay preguntas configuradas para este cuestionario.</p>`;
+                    document.getElementById("modal-encuesta").classList.remove("hidden");
+                    return;
+                }
+
+                preguntasDelCuestionarioActivo.forEach((p, idx) => {
+                    const esTextoLibre = p.tipo_respuesta === 'texto';
+                    let controlHTML = "";
+                    const idPreguntaReal = p.id_temp || p.id;
+
+                    if (esTextoLibre) {
+                        controlHTML = `
+                            <textarea id="respuesta-txt-${idPreguntaReal}" rows="2" maxlength="250" placeholder="Escribe tu opinion sincera para la Arena aqui..." 
+                            class="w-full mt-2 bg-white/5 border border-white/10 rounded-xl p-3 text-xs focus:outline-none focus:border-panterRed text-gray-200 resize-none font-medium placeholder-gray-600"></textarea>
+                        `;
+                    } else {
+                        controlHTML = `
+                            <div class="flex justify-between items-center gap-2 max-w-xs mt-1.5">
+                                <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Malo</span>
+                                <div class="flex gap-2">
+                                    ${[1, 2, 3, 4, 5].map(num => `
+                                        <label class="flex items-center justify-center w-8 h-8 rounded-xl border border-white/10 bg-white/5 text-gray-200 text-xs font-black font-mono cursor-pointer hover:border-panterRed dark:hover:border-red-500 transition-all relative">
+                                            <input type="radio" name="p_${idPreguntaReal}" value="${num}" required ${num === 5 ? 'checked' : ''} class="absolute opacity-0 peer">
+                                            <span class="w-full h-full flex items-center justify-center rounded-xl peer-checked:bg-panterRed peer-checked:text-white transition-all">
+                                                ${num}
+                                            </span>
+                                        </label>
+                                    `).join('')}
+                                </div>
+                                <span class="text-[10px] font-bold text-emerald-500 uppercase tracking-wider">Excelente</span>
+                            </div>
+                        `;
+                    }
+
+                    contenedor.innerHTML += `
+                        <div class="border-b border-white/5 py-4 question-block" data-id="${idPreguntaReal}" data-tipo="${p.tipo_respuesta}">
+                            <p class="font-black text-xs uppercase text-gray-300 mb-2 tracking-wide">${idx + 1}. ${p.pregunta_texto}</p>
+                            ${controlHTML}
+                        </div>`;
+                });
+
+                document.getElementById("modal-encuesta").classList.remove("hidden");
+            } catch(e) { 
+                console.error("Error estructurando el cuestionario de feedback:", e); 
+            }
+        }
+
+        function cerrarEncuesta() { 
+            document.getElementById("modal-encuesta").classList.add("hidden");
+            document.getElementById("contenedor-preguntas").innerHTML = "";
+            preguntasDelCuestionarioActivo = [];
+        }
+
+        async function enviarEncuestaBackend() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const popTheme = isDark ? 'dark-mode' : 'light-mode';
+            const misionId = document.getElementById("encuesta-mision-id").value;
+            const blocks = document.querySelectorAll(".question-block");
+            
+            let respuestas = {};
+            let formularioIncompleto = false;
+
+            blocks.forEach(b => {
+                const pId = b.getAttribute("data-id");
+                const tipoRespuesta = b.getAttribute("data-tipo");
+
+                if (tipoRespuesta === 'texto') {
+                    const textEl = document.getElementById(`respuesta-txt-${pId}`);
+                    const textoVal = textEl ? textEl.value.trim() : "";
+                    if (!textoVal) formularioIncompleto = true;
+                    respuestas[pId] = textoVal;
+                } else {
+                    const seleccionado = b.querySelector(`input[name="p_${pId}"]:checked`);
+                    respuestas[pId] = seleccionado ? seleccionado.value : "5";
+                }
+            });
+
+            if (formularioIncompleto) {
+                Swal.fire({ icon: 'warning', title: 'Campos Vacios', text: 'Por favor, rellena todos los campos de opinion escrita antes de enviar.', confirmButtonColor: '#dc2626', customClass: { popup: popTheme } });
+                return;
+            }
+
+            cerrarEncuesta();
+            try {
+                Swal.fire({ title: 'Enviando feedback...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+                const r = await fetch('/api/cliente/misiones/completar-encuesta', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId, misionId, respuestas })
+                });
+                const d = await r.json();
+                if (!r.ok) throw new Error(d.error);
+
+                Swal.fire({ icon: 'success', title: 'Feedback Recibido!', text: 'Gracias por apoyarnos. Tu tiempo ha sido sumado.', confirmButtonColor: '#10b981', customClass: { popup: popTheme } });
+                cargarMisionesDelDia();
+            } catch(e) { 
+                Swal.fire({ icon: 'error', title: 'Error', text: e.message, customClass: { popup: popTheme } }); 
+            }
+        }
+
+        function cerrarFoto() { document.getElementById("modal-foto").classList.add("hidden"); }
+        
+        function previsualizarFotoMision(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    const MAX_WIDTH = 800;
+                    const MAX_HEIGHT = 800;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > height) {
+                        if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
+                    } else {
+                        if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; }
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, width, height);
+                    fotoMisionBase64 = canvas.toDataURL("image/jpeg", 0.7);
+                    document.getElementById("img-preview-mision").src = fotoMisionBase64;
+                    document.getElementById("img-preview-mision").classList.remove("hidden");
+                    document.getElementById("preview-placeholder").classList.add("hidden");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function enviarFotoBackend() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const popTheme = isDark ? 'dark-mode' : 'light-mode';
+            const misionId = document.getElementById("foto-mision-id").value;
+            if(!fotoMisionBase64) { 
+                Swal.fire({ icon: 'warning', title: 'Falta la Captura', text: 'Sube o tomate una foto para continuar.', confirmButtonColor: '#dc2626', customClass: { popup: popTheme } });
+                return; 
+            }
+            
+            cerrarFoto();
+            try {
+                const r = await fetch('/api/cliente/misiones/completar-foto', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId, misionId, foto: fotoMisionBase64 })
+                });
+                const d = await r.json();
+                if(!r.ok) throw new Error(d.error);
+
+                Swal.fire({ icon: 'success', title: 'Foto Procesada!', text: 'Tu recompensa ha sido depositada en Gizmo.', confirmButtonColor: '#10b981', customClass: { popup: popTheme } });
+                cargarMisionesDelDia();
+            } catch(e) { 
+                Swal.fire({ icon: 'error', title: 'Error', text: e.message, customClass: { popup: popTheme } }); 
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "name": "arena-panter-center",
+  "version": "1.0.0",
+  "description": "Sistema de gestion Arena Panter Gaming Center",
+  "author": "Arena Panter",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "set CSC_IDENTITY_AUTO_DISCOVERY=false && electron-builder --win --x64",
+    "build-portable": "set CSC_IDENTITY_AUTO_DISCOVERY=false && electron-builder --win portable"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.108.2",
+    "axios": "^1.17.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^5.2.1",
+    "googleapis": "^144.0.0"
+  },
+  "devDependencies": {
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.arenapanter.panel",
+    "productName": "Arena Panter Panel",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "asar": false,
+    "files": [
+      "main.js",
+      "preload.js",
+      "panel.js",
+      "panel.html",
+      "app_clientes.js",
+      "app_operadores.js",
+      "node_modules/**/*"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

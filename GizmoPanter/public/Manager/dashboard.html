@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control Manager - Arena Panter</title>
+    <script>
+        if (!localStorage.getItem("manager_token")) {
+            window.location.replace("/manager/index.html");
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        panterRed: '#dc2626',
+                        panterBlack: '#000000',    
+                        panterSidebar: '#171717',  
+                        panterCard: '#262626',     
+                        panterInput: '#1c1c1c',    
+                        panterBorder: '#404040'    
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .nav-btn {
+            position: relative;
+            background: transparent;
+            border-left: 3px solid transparent;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-left-color: rgba(220, 38, 38, 0.3);
+        }
+        .nav-btn.activo {
+            background-color: #000000 !important;
+            border-left-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body class="bg-panterBlack text-gray-100 font-sans min-h-screen flex flex-col md:flex-row">
+
+    <div class="md:hidden bg-panterSidebar border-b border-panterBorder p-4 flex justify-between items-center sticky top-0 z-50">
+        <h1 class="text-lg font-black uppercase tracking-tight text-white flex items-center gap-2">
+            <svg class="w-5 h-5 text-panterRed" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"></path></svg>
+            <span>Arena Panter</span>
+        </h1>
+        <button onclick="toggleMenu()" class="text-white focus:outline-none p-1 bg-panterCard border border-panterBorder rounded-lg">
+            <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+            </svg>
+        </button>
+    </div>
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 transform -translate-x-full md:translate-x-0 md:static transition-transform duration-300 ease-in-out w-72 md:w-64 bg-panterSidebar border-r border-panterBorder flex flex-col shrink-0 p-5 gap-6 h-full min-h-screen z-40 shadow-2xl md:shadow-none">
+        <div class="hidden md:block border-b border-panterBorder/60 pb-5">
+            <h1 class="text-xl font-black uppercase tracking-tight text-white flex items-center gap-2">
+                <svg class="w-6 h-6 text-panterRed" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"></path></svg>
+                <span>Arena Panter</span>
+            </h1>
+            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-1.5 pl-0.5">Panel Manager</p>
+        </div>
+
+        <nav class="flex flex-col gap-1 flex-grow -mx-2">
+            <button onclick="cambiarSeccion('sec-inicio')" id="btn-sec-inicio" class="nav-btn activo w-full text-left text-gray-300 font-bold uppercase text-xs tracking-wider py-3.5 px-4 rounded-r-xl flex items-center gap-3">
+                <svg class="w-4 h-4 text-panterRed shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"></path></svg>
+                <span>Vista General</span>
+            </button>
+            
+            <button onclick="cambiarSeccion('sec-actividades')" id="btn-sec-actividades" class="nav-btn w-full text-left text-gray-400 hover:text-gray-200 font-bold uppercase text-xs tracking-wider py-3.5 px-4 rounded-r-xl flex items-center gap-3">
+                <svg class="w-4 h-4 text-gray-500 transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 0011.61 8.41m4 5.96a14.93 14.93 0 01-5.84 1.2M11.61 8.41a14.93 14.93 0 01-1.2 5.84m0-5.84a14.98 14.98 0 00-12.13-6.16A14.98 14.98 0 008.41 11.61m1.2 2.64a14.93 14.93 0 01-1.2-5.84m0 5.84a14.93 14.93 0 00-5.84 1.2m5.84-1.2H4.5"></path></svg>
+                <span>Actividades y Encuestas</span>
+            </button>
+            
+            <button onclick="cambiarSeccion('sec-publicar')" id="btn-sec-publicar" class="nav-btn w-full text-left text-gray-400 hover:text-gray-200 font-bold uppercase text-xs tracking-wider py-3.5 px-4 rounded-r-xl flex items-center gap-3">
+                <svg class="w-4 h-4 text-gray-500 transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.68-.15-1.34-.08-1.95.21M14 16.25V21m-4-3.75v3.75m-4.25-15h12.5M3 7.5h18M4.5 18a1.5 1.5 0 01-1.5-1.5V6a1.5 1.5 0 011.5-1.5h15A1.5 1.5 0 0121 6v10.5a1.5 1.5 0 01-1.5 1.5H4.5z"></path></svg>
+                <span>Publicar Noticia</span>
+            </button>
+            
+            <button onclick="cambiarSeccion('sec-historial')" id="btn-sec-historial" class="nav-btn w-full text-left text-gray-400 hover:text-gray-200 font-bold uppercase text-xs tracking-wider py-3.5 px-4 rounded-r-xl flex items-center gap-3">
+                <svg class="w-4 h-4 text-gray-500 transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125H3.375A1.125 1.125 0 012.25 19.125V7.125M18 14.25M16.5 4.5h3A1.5 1.5 0 0121 6v3m0 0A1.5 1.5 0 0119.5 10.5h-3a1.5 1.5 0 01-1.5-1.5V6a1.5 1.5 0 011.5-1.5z"></path></svg>
+                <span>Historial de Avisos</span>
+            </button>
+            
+            <button onclick="cambiarSeccion('sec-cronograma')" id="btn-sec-cronograma" class="nav-btn w-full text-left text-gray-400 hover:text-gray-200 font-bold uppercase text-xs tracking-wider py-3.5 px-4 rounded-r-xl flex items-center gap-3">
+                <svg class="w-4 h-4 text-gray-500 transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-6h.008v.008H12v-.008zM12 15h.008v.008H12V15zm0 2.25h.008v.008H12v-.008zM9.75 15h.008v.008H9.75V15zm0 2.25h.008v.008H9.75v-.008zM7.5 15h.008v.008H7.5V15zm0 2.25h.008v.008H7.5v-.008zm6.75-4.5h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V15zm0 2.25h.008v.008h-.008v-.008zm2.25-4.5h.008v.008H16.5v-.008zm0 2.25h.008v.008H16.5V15z"></path></svg>
+                <span>Cronograma Misiones</span>
+            </button>
+
+            <button onclick="cambiarSeccion('sec-descargas')" id="btn-sec-descargas" class="nav-btn w-full text-left text-gray-400 hover:text-gray-200 font-bold uppercase text-xs tracking-wider py-3.5 px-4 rounded-r-xl flex items-center gap-3">
+                <svg class="w-4 h-4 text-gray-500 transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"></path></svg>
+                <span>Descargas</span>
+            </button>
+
+            <button onclick="cambiarSeccion('sec-registros')" id="btn-sec-registros" class="nav-btn w-full text-left text-gray-400 hover:text-gray-200 font-bold uppercase text-xs tracking-wider py-3.5 px-4 rounded-r-xl flex items-center gap-3">
+                <svg class="w-4 h-4 text-gray-500 transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128H5.228A2 2 0 015 17.121V5a2 2 0 012-2h6m3.75 0a2.25 2.25 0 012.25 2.25V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V7.5A2.25 2.25 0 016.75 5.25h6"></path></svg>
+                <span>Registros de Usuarios</span>
+            </button>
+        </nav>
+
+        <button onclick="confirmarLogout()" class="w-full bg-red-600/10 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/20 font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl flex items-center gap-3 transition-all cursor-pointer mt-auto">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l3 3m0 0l-3 3m3-3H8.25" /></svg>
+            <span>Cerrar Sesión</span>
+        </button>
+
+        <div class="bg-panterBlack border border-panterBorder px-4 py-2 rounded-xl text-[11px] font-mono text-emerald-400 text-center tracking-wider uppercase font-bold flex items-center justify-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Online
+        </div>
+    </aside>
+
+    <div id="menu-backdrop" onclick="toggleMenu()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 hidden md:hidden"></div>
+
+    <main class="flex-grow p-4 md:p-8 overflow-y-auto space-y-6 max-w-7xl mx-auto w-full">
+        
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-panterBorder pb-4 gap-4">
+            <div>
+                <h2 class="text-xl md:text-2xl font-black uppercase tracking-tight text-white">
+                    Panel de Control Principal
+                </h2>
+                <p class="text-[11px] md:text-xs text-gray-400 font-bold uppercase tracking-wider mt-0.5">Gestión de Daylists, Misiones Diarias, Cuestionarios y Tablón de Noticias</p>
+            </div>
+        </header>
+
+        <div id="sec-inicio" class="seccion-contenido space-y-6">
+            <div class="p-5 md:p-6 rounded-2xl bg-panterCard border border-panterBorder shadow-xl">
+                <h3 class="text-lg md:text-xl font-black text-white uppercase tracking-wide">Panel Operativo General</h3>
+                <p class="text-xs text-gray-300 mt-1">Monitoreo de almacenamiento de datos, métricas globales de distribución de tareas y estado del servidor.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-panterCard border border-panterBorder p-5 rounded-2xl flex items-center justify-between shadow-md">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-wider text-gray-400">Actividades Vigentes</p>
+                        <h4 id="dash-misiones-count" class="text-3xl font-black text-white font-mono mt-1">...</h4>
+                    </div>
+                    <div class="p-2.5 bg-panterRed/10 rounded-xl text-panterRed shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-panterCard border border-panterBorder p-5 rounded-2xl flex items-center justify-between shadow-md">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-wider text-gray-400">Banners en Rotación</p>
+                        <h4 id="dash-noticias-count" class="text-3xl font-black text-white font-mono mt-1">...</h4>
+                    </div>
+                    <div class="p-2.5 bg-panterRed/10 rounded-xl text-panterRed shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                           <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-panterCard border border-panterBorder p-5 rounded-2xl flex items-center justify-between shadow-md">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-wider text-gray-400">Preguntas Almacenadas</p>
+                        <h4 id="dash-preguntas-count" class="text-3xl font-black text-white font-mono mt-1">...</h4>
+                    </div>
+                    <div class="p-2.5 bg-panterRed/10 rounded-xl text-panterRed shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-panterCard border border-panterBorder p-5 rounded-2xl flex items-center justify-between shadow-md">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-wider text-gray-400">Almacenamiento</p>
+                        <h4 id="dash-storage-count" class="text-3xl font-black text-white font-mono mt-1">...</h4>
+                        <div class="w-full bg-gray-700 rounded-full h-1.5 mt-2">
+                            <div id="dash-storage-bar" class="bg-emerald-500 h-1.5 rounded-full transition-all" style="width: 0%"></div>
+                        </div>
+                        <div class="flex gap-3 mt-2 text-[10px] font-bold uppercase tracking-wider">
+                            <span class="text-blue-400 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-400 inline-block"></span> Fotos: <span id="dash-storage-fotos">0%</span></span>
+                            <span class="text-purple-400 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-400 inline-block"></span> Encuestas: <span id="dash-storage-enc">0%</span></span>
+                        </div>
+                    </div>
+                    <div class="p-2.5 bg-emerald-500/10 rounded-xl text-emerald-500 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-panterCard border border-panterBorder p-5 rounded-2xl flex items-center justify-between shadow-md">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-wider text-gray-400">Estaciones en Uso</p>
+                        <h4 id="dash-pc-enuso" class="text-3xl font-black text-emerald-400 font-mono mt-1">...</h4>
+                    </div>
+                    <div class="p-2.5 bg-emerald-500/10 rounded-xl text-emerald-400 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 7.41A2.25 2.25 0 012.25 5.496V5.25"></path></svg>
+                    </div>
+                </div>
+
+                <div class="bg-panterCard border border-panterBorder p-5 rounded-2xl flex items-center justify-between shadow-md">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-wider text-gray-400">Estaciones Libres</p>
+                        <h4 id="dash-pc-libre" class="text-3xl font-black text-blue-400 font-mono mt-1">...</h4>
+                    </div>
+                    <div class="p-2.5 bg-blue-500/10 rounded-xl text-blue-400 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"></path></svg>
+                    </div>
+                </div>
+
+                <div class="bg-panterCard border border-panterBorder p-5 rounded-2xl flex items-center justify-between shadow-md">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-wider text-gray-400">Estaciones Apagadas</p>
+                        <h4 id="dash-pc-apagada" class="text-3xl font-black text-red-400 font-mono mt-1">...</h4>
+                    </div>
+                    <div class="p-2.5 bg-red-500/10 rounded-xl text-red-400 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path></svg>
+                    </div>
+                </div>
+
+                <div class="bg-panterCard border border-panterBorder p-5 rounded-2xl flex items-center justify-between shadow-md">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-wider text-gray-400">En Mantenimiento</p>
+                        <h4 id="dash-pc-mant" class="text-3xl font-black text-amber-400 font-mono mt-1">...</h4>
+                    </div>
+                    <div class="p-2.5 bg-amber-500/10 rounded-xl text-amber-400 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17l-5.1-5.1m0 0L11.42 4.97m-5.1 5.1H21M3 3v18"></path></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec-actividades" class="seccion-contenido hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div id="wrapper-form-mision" class="bg-panterCard border border-panterBorder rounded-2xl p-5 space-y-4 shadow-xl lg:col-span-3 transition-all duration-300">
+                <h2 class="text-lg font-black uppercase tracking-wide text-white border-b border-panterBorder pb-2">
+                    <span>Programar Nueva Actividad (Daylist)</span>
+                </h2>
+                <form id="form-mision" onsubmit="guardarMision(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-black uppercase text-gray-300 mb-1">Título de la Actividad</label>
+                            <input type="text" id="mision-titulo" required placeholder="Ej: Ver Tráiler Black Clover M" class="w-full bg-panterInput border border-panterBorder rounded-xl p-3 text-sm focus:outline-none focus:border-panterRed text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase text-gray-300 mb-1">Tipo de Actividad</label>
+                            <select id="mision-tipo" onchange="toggleFormulariosAdaptativos()" class="w-full bg-panterInput border border-panterBorder rounded-xl p-3 text-sm focus:outline-none focus:border-panterRed text-white">
+                                <option value="enlace">🔗 Visitar Enlace / Ver Publicación</option>
+                                <option value="encuesta">📋 Responder Encuesta Interna</option>
+                                <option value="foto">📸 Subir Foto en el Local</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-black uppercase text-gray-300 mb-1">Fecha de Programación</label>
+                            <input type="date" id="mision-fecha-inicio" required class="w-full bg-panterInput border border-panterBorder rounded-xl p-3 text-sm focus:outline-none focus:border-panterRed text-white font-mono text-amber-400 font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase text-gray-300 mb-1">Recompensa (Minutos de PC)</label>
+                            <input type="number" id="mision-minutos" required min="1" placeholder="Ej: 15" class="w-full bg-panterInput border border-panterBorder rounded-xl p-3 text-sm focus:outline-none focus:border-panterRed text-white font-mono text-emerald-400 font-bold">
+                        </div>
+                    </div>
+
+                    <div id="wrapper-url">
+                        <label class="block text-xs font-black uppercase text-gray-300 mb-1">URL del Enlace / Video (TikTok, YouTube, etc.)</label>
+                        <input type="url" id="mision-url" placeholder="https://..." class="w-full bg-panterInput border border-panterBorder rounded-xl p-3 text-sm focus:outline-none focus:border-panterRed text-white">
+                    </div>
+
+                    <div class="flex items-center gap-3 p-3 bg-panterInput border border-panterBorder rounded-xl">
+                        <input type="checkbox" id="mision-repetible" class="w-4 h-4 text-panterRed border-panterBorder rounded bg-panterBlack focus:ring-panterRed cursor-pointer">
+                        <div>
+                            <label for="mision-repetible" class="block text-xs font-black uppercase text-gray-200 cursor-pointer select-none">¿Es repetible todas las semanas?</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-panterRed hover:bg-red-700 text-white font-black uppercase text-xs tracking-wider py-3.5 rounded-xl transition-all shadow-lg">
+                        Añadir Misión Diaria
+                    </button>
+                </form>
+            </div>
+
+            <div id="wrapper-pool-encuestas" class="bg-panterCard border border-panterBorder rounded-2xl p-5 space-y-4 shadow-xl hidden animate-fade-in">
+                <h2 class="text-lg font-black uppercase tracking-wide text-white border-b border-panterBorder pb-2">
+                    <span>Estructurar Cuestionario</span>
+                </h2>
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-black uppercase text-gray-300 mb-1">Pregunta del Formulario</label>
+                        <textarea id="pregunta-texto" rows="2" placeholder="Ej: ¿Qué tal estuvo la velocidad del internet hoy?" class="w-full bg-panterInput border border-panterBorder rounded-xl p-3 text-sm focus:outline-none focus:border-panterRed text-white resize-none"></textarea>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 p-2.5 bg-panterInput border border-panterBorder rounded-xl">
+                        <input type="checkbox" id="pregunta-tipo-texto" class="w-4 h-4 text-panterRed border-panterBorder rounded bg-panterBlack focus:ring-panterRed cursor-pointer">
+                        <div>
+                            <label for="pregunta-tipo-texto" class="block text-xs font-black uppercase text-gray-250 cursor-pointer select-none">¿Permitir opinión / texto escrito?</label>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="agregarPreguntaTemporal()" class="w-full bg-panterRed hover:bg-red-700 text-white font-black uppercase text-xs py-2.5 rounded-xl transition-all shadow-md">
+                        Agregar Pregunta
+                    </button>
+                </div>
+                
+                <div id="lista-preguntas-temporales" class="space-y-2 max-h-[140px] overflow-y-auto pr-1 custom-scroll pt-2"></div>
+            </div>
+        </div> 
+
+        <div id="sec-publicar" class="seccion-contenido hidden flex flex-col items-center justify-center md:min-h-[65vh] w-full">
+            <div class="bg-panterCard border border-panterBorder rounded-2xl p-5 space-y-4 shadow-xl max-w-2xl w-full mx-auto">
+                <h2 class="text-lg font-black uppercase tracking-wide text-white border-b border-panterBorder pb-2">
+                    <span>Publicar Noticia / Banner</span>
+                </h2>
+                <form id="form-noticia" onsubmit="guardarNoticia(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-black uppercase text-gray-300 mb-1">Título de la Noticia</label>
+                        <input type="text" id="noticia-title" required placeholder="Ej: ¡Torneo de 1vs1 este Sábado!" class="w-full bg-panterInput border border-panterBorder rounded-xl p-3 text-sm focus:outline-none focus:border-panterRed text-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-black uppercase text-gray-300 mb-1">Cuerpo / Contenido</label>
+                        <textarea id="noticia-description" required rows="3" placeholder="Detalles de la noticia..." class="w-full bg-panterInput border border-panterBorder rounded-xl p-3 text-sm focus:outline-none focus:border-panterRed text-white font-mono"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-black uppercase text-gray-300 mb-1">URL de la Imagen / Banner</label>
+                        <input type="url" id="noticia-image" placeholder="https://..." class="w-full bg-panterInput border border-panterBorder rounded-xl p-3 text-sm focus:outline-none focus:border-panterRed text-white font-mono">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-black uppercase text-gray-300 mb-1">Enlace de Redirección</label>
+                        <input type="url" id="noticia-link" placeholder="https://..." class="w-full bg-panterInput border border-panterBorder rounded-xl p-3 text-sm focus:outline-none focus:border-panterRed text-white font-mono">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+                        <div>
+                            <label class="text-[10px] font-black uppercase tracking-wider text-gray-300">Fecha de Inicio</label>
+                            <input type="datetime-local" id="noticia-fecha-inicio" class="w-full mt-1 p-2.5 rounded-xl bg-panterInput border border-panterBorder text-xs text-white focus:border-panterRed transition-all">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-black uppercase tracking-wider text-gray-300">Fecha de Vencimiento</label>
+                            <input type="datetime-local" id="noticia-fecha-fin" class="w-full mt-1 p-2.5 rounded-xl bg-panterInput border border-panterBorder text-xs text-white focus:border-panterRed transition-all">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-panterRed hover:bg-red-700 text-white font-black uppercase text-xs tracking-wider py-3 rounded-xl transition-all shadow-md">
+                        Lanzar al Panel
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div id="sec-historial" class="seccion-contenido hidden">
+            <div class="bg-panterCard border border-panterBorder rounded-2xl p-5 space-y-4 shadow-xl">
+                <h2 class="text-lg font-black uppercase tracking-wide text-white border-b border-panterBorder pb-2">
+                    Historial de Avisos en Rotación
+                </h2>
+                <div class="overflow-x-auto max-h-[500px]">
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead>
+                            <tr class="border-b border-panterBorder text-xs font-black uppercase text-gray-400 tracking-wider">
+                                <th class="py-3 px-4">Título</th>
+                                <th class="py-3 px-4">Descripción</th>
+                                <th class="py-3 px-4">Multimedia</th>
+                                <th class="py-3 px-4">Vigencia</th>
+                                <th class="py-3 px-4 text-right">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-noticias-body" class="text-sm divide-y divide-panterBorder text-gray-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec-cronograma" class="seccion-contenido hidden">
+            <div class="bg-panterCard border border-panterBorder rounded-2xl p-5 space-y-4 shadow-xl">
+                <h2 class="text-lg font-black uppercase tracking-wide text-white border-b border-panterBorder pb-2">
+                    Cronograma Activo de Misiones Diarias (Supabase)
+                </h2>
+                <div class="overflow-x-auto w-full">
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead>
+                            <tr class="border-b border-panterBorder text-xs font-black uppercase text-gray-400 tracking-wider">
+                                <th class="py-3 px-4">Día / Fecha</th>
+                                <th class="py-3 px-4">Título</th>
+                                <th class="py-3 px-4">Tipo</th>
+                                <th class="py-3 px-4 text-emerald-400">Premio</th>
+                                <th class="py-3 px-4">Rotación</th>
+                                <th class="py-3 px-4 text-right">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-misiones-body" class="text-sm divide-y divide-panterBorder text-gray-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec-descargas" class="seccion-contenido hidden space-y-6">
+            <div class="p-5 md:p-6 rounded-2xl bg-panterCard border border-panterBorder shadow-xl">
+                <h3 class="text-lg md:text-xl font-black text-white uppercase tracking-wide">Descargar Encuestas y Fotos</h3>
+                <p class="text-xs text-gray-300 mt-1">Selecciona una misión para ver las respuestas o fotos y descargarlas en tu computadora.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div onclick="cargarMisionesDescarga('encuesta')" class="bg-panterCard border border-panterBorder p-4 rounded-2xl cursor-pointer hover:border-purple-500/60 transition-all shadow-md group">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2.5 bg-purple-500/10 rounded-xl text-purple-400 group-hover:text-purple-300 shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"></path></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs font-black uppercase tracking-wider text-gray-400">Encuestas</p>
+                            <p class="text-sm font-bold text-white">Descargar respuestas CSV</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div onclick="cargarMisionesDescarga('foto')" class="bg-panterCard border border-panterBorder p-4 rounded-2xl cursor-pointer hover:border-blue-500/60 transition-all shadow-md group">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2.5 bg-blue-500/10 rounded-xl text-blue-400 group-hover:text-blue-300 shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M2.25 15.75V18A2.25 2.25 0 004.5 20.25h15A2.25 2.25 0 0021.75 18v-2.25M2.25 15.75V3.375A2.25 2.25 0 014.5 1.125h15A2.25 2.25 0 0121.75 3.375v12.375"></path></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs font-black uppercase tracking-wider text-gray-400">Fotos</p>
+                            <p class="text-sm font-bold text-white">Ver y descargar fotos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-panterCard border border-panterBorder p-4 rounded-2xl shadow-md">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2.5 bg-emerald-500/10 rounded-xl text-emerald-400 shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs font-black uppercase tracking-wider text-gray-400">Almacenamiento</p>
+                            <p class="text-sm font-bold text-white"><span id="desc-storage-usado">0 MB</span> / 1 GB</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="descarga-lista-misiones" class="hidden space-y-3">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-panterBorder pb-3 gap-3">
+                    <h4 id="descarga-titulo-seccion" class="text-sm font-black uppercase tracking-wider text-gray-300"></h4>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <div class="relative">
+                            <svg class="w-4 h-4 text-gray-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path></svg>
+                            <input id="descarga-buscar-misiones" type="text" placeholder="Buscar..." class="pl-9 pr-3 py-1.5 bg-panterInput border border-panterBorder rounded-lg text-xs text-white focus:outline-none focus:border-panterRed w-40" oninput="filtrarMisionesDescarga()">
+                        </div>
+                        <input id="descarga-fecha-desde" type="date" class="py-1.5 px-3 bg-panterInput border border-panterBorder rounded-lg text-xs text-white font-mono focus:outline-none focus:border-panterRed w-36" onchange="filtrarMisionesDescarga()">
+                        <span class="text-gray-500 text-xs font-bold">a</span>
+                        <input id="descarga-fecha-hasta" type="date" class="py-1.5 px-3 bg-panterInput border border-panterBorder rounded-lg text-xs text-white font-mono focus:outline-none focus:border-panterRed w-36" onchange="filtrarMisionesDescarga()">
+                        <button onclick="limpiarFiltrosDescarga()" class="text-gray-500 hover:text-white transition-colors cursor-pointer" title="Limpiar filtros">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="descarga-grid-misiones" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+
+            <div id="descarga-fotos-grid" class="hidden space-y-3">
+                <div class="flex items-center justify-between border-b border-panterBorder pb-2">
+                    <h4 id="descarga-fotos-titulo" class="text-sm font-black uppercase tracking-wider text-gray-300"></h4>
+                    <div class="flex items-center gap-2">
+                        <div class="relative">
+                            <svg class="w-4 h-4 text-gray-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path></svg>
+                            <input id="descarga-buscar-fotos" type="text" placeholder="Buscar usuario..." class="pl-9 pr-3 py-1.5 bg-panterInput border border-panterBorder rounded-lg text-xs text-white focus:outline-none focus:border-panterRed w-44" oninput="filtrarFotosDescarga(this.value)">
+                        </div>
+                        <button onclick="volverListaMisiones()" class="text-xs text-gray-400 hover:text-white transition-colors cursor-pointer font-bold uppercase tracking-wider flex items-center gap-1">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"></path></svg>
+                            Volver
+                        </button>
+                    </div>
+                </div>
+                <div id="descarga-fotos-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+            </div>
+        </div>
+
+        <div id="sec-registros" class="seccion-contenido hidden space-y-6">
+            <div class="p-5 md:p-6 rounded-2xl bg-panterCard border border-panterBorder shadow-xl">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-lg md:text-xl font-black text-white uppercase tracking-wide">Registros de Usuarios</h3>
+                        <p class="text-xs text-gray-300 mt-1">Base de datos de usuarios registrados con datos de contacto.</p>
+                    </div>
+                    <button onclick="descargarRegistrosCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black uppercase text-xs py-2.5 px-5 rounded-xl transition-all cursor-pointer flex items-center gap-2 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"></path></svg>
+                        Descargar CSV
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-panterCard border border-panterBorder rounded-2xl overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-panterBorder bg-panterBlack/40">
+                                <th class="py-3 px-4 text-[10px] font-black uppercase tracking-wider text-gray-400">Nombre</th>
+                                <th class="py-3 px-4 text-[10px] font-black uppercase tracking-wider text-gray-400">Teléfono</th>
+                                <th class="py-3 px-4 text-[10px] font-black uppercase tracking-wider text-gray-400">Correo</th>
+                                <th class="py-3 px-4 text-[10px] font-black uppercase tracking-wider text-gray-400">F. Nacimiento</th>
+                                <th class="py-3 px-4 text-[10px] font-black uppercase tracking-wider text-gray-400">Fecha Registro</th>
+                                <th class="py-3 px-4 text-[10px] font-black uppercase tracking-wider text-gray-400">Menor</th>
+                                <th class="py-3 px-4 text-[10px] font-black uppercase tracking-wider text-gray-400">Representante</th>
+                                <th class="py-3 px-4 text-[10px] font-black uppercase tracking-wider text-gray-400">Rep. Teléfono</th>
+                                <th class="py-3 px-4 text-[10px] font-black uppercase tracking-wider text-gray-400">Rep. Correo</th>
+                                <th class="py-3 px-4 text-[10px] font-black uppercase tracking-wider text-gray-400">Notas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-registros-body">
+                            <tr><td colspan="10" class="py-8 text-center font-bold text-gray-500 uppercase text-xs">Cargando registros...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+        let temporizadorInactividad;
+        const TIEMPO_LIMITE_INACTIVIDAD = 10 * 60 * 1000;
+
+        let preguntasTemporalesMision = [];
+        let misionesDescargaActuales = [];
+        let fotosDescargaActuales = [];
+        let misionFotosActualId = null;
+
+        function iniciarMonitoreoInactividad() {
+            window.onload = resetearTemporizador;
+            document.onmousemove = resetearTemporizador;
+            document.onmousedown = resetearTemporizador; 
+            document.onclick = resetearTemporizador;     
+            document.onkeydown = resetearTemporizador;   
+            document.onscroll = resetearTemporizador;    
+            document.ontouchstart = resetearTemporizador; 
+            resetearTemporizador();
+        }
+
+        function resetearTemporizador() {
+            clearTimeout(temporizadorInactividad);
+            temporizadorInactividad = setTimeout(ejecutarCierrePorInactividad, TIEMPO_LIMITE_INACTIVIDAD);
+        }
+
+        async function ejecutarCierrePorInactividad() {
+            localStorage.clear();
+            await Swal.fire({ icon: 'info', title: 'Sesión Expirada', text: 'Se cerró la sesión de mánager automáticamente por inactividad de 10 minutos.', confirmButtonColor: '#dc2626', customClass: { popup: 'dark-mode' }, allowOutsideClick: false });
+            window.location.href = "/manager/index.html";
+        }
+
+        async function confirmarLogout() {
+            const resultado = await Swal.fire({ title: 'Cerrar Sesión', text: '¿Estás seguro de que deseas salir del Panel Manager?', icon: 'question', showCancelButton: true, confirmButtonColor: '#dc2626', cancelButtonColor: '#404040', confirmButtonText: 'SÍ, SALIR', cancelButtonText: 'CANCELAR', customClass: { popup: 'dark-mode' } });
+            if (resultado.isConfirmed) { localStorage.clear(); window.location.href = "/manager/index.html"; }
+        }
+
+        function toggleMenu() {
+            const sidebar = document.getElementById("sidebar");
+            const backdrop = document.getElementById("menu-backdrop");
+            const menuIcon = document.getElementById("menu-icon");
+            if(sidebar.classList.contains("-translate-x-full")) {
+                sidebar.classList.remove("-translate-x-full"); backdrop.classList.remove("hidden");
+                menuIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>`;
+            } else {
+                sidebar.classList.add("-translate-x-full"); backdrop.classList.add("hidden");
+                menuIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>`;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const inputFechaMision = document.getElementById("mision-fecha-inicio");
+            if (inputFechaMision) {
+                const hoy = new Date();
+                inputFechaMision.min = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
+            }
+            cargarMisiones();
+            cargarNoticias();
+            cargarStorageStats();
+            cargarPCStats();
+            iniciarMonitoreoInactividad();
+            toggleFormulariosAdaptativos(); 
+        });
+
+        function toggleFormulariosAdaptativos() {
+            const tipo = document.getElementById("mision-tipo").value;
+            const wrapperUrl = document.getElementById("wrapper-url");
+            const formMisionCard = document.getElementById("wrapper-form-mision");
+            const poolEncuestasCard = document.getElementById("wrapper-pool-encuestas");
+
+            if (wrapperUrl) {
+                wrapperUrl.classList.toggle("hidden", tipo !== "enlace");
+                document.getElementById("mision-url").required = tipo === "enlace";
+            }
+
+            if (tipo === "encuesta") {
+                formMisionCard.classList.remove("lg:col-span-3");
+                formMisionCard.classList.add("lg:col-span-2");
+                poolEncuestasCard.classList.remove("hidden");
+            } else {
+                formMisionCard.classList.remove("lg:col-span-2");
+                formMisionCard.classList.add("lg:col-span-3");
+                poolEncuestasCard.classList.add("hidden");
+                preguntasTemporalesMision = [];
+                renderizarPreguntasTemporales();
+            }
+        }
+
+        function agregarPreguntaTemporal() {
+            const txtPregunta = document.getElementById("pregunta-texto").value.trim();
+            const quiereTexto = document.getElementById("pregunta-tipo-texto").checked;
+
+            if (!txtPregunta) {
+                Swal.fire({ icon: 'warning', title: 'Campo Vacío', text: 'Escribe el texto de la pregunta antes de agregarla.', confirmButtonColor: '#dc2626', background: '#262626', color: '#fff' });
+                return;
+            }
+
+            const nuevaPregunta = {
+                id_temp: Date.now(),
+                pregunta_texto: txtPregunta,
+                tipo_respuesta: quiereTexto ? 'texto' : 'estrellas'
+            };
+
+            preguntasTemporalesMision.push(nuevaPregunta);
+            
+            document.getElementById("pregunta-texto").value = "";
+            document.getElementById("pregunta-tipo-texto").checked = false;
+
+            renderizarPreguntasTemporales();
+        }
+
+        function eliminarPreguntaTemporal(idTemp) {
+            preguntasTemporalesMision = preguntasTemporalesMision.filter(p => p.id_temp !== idTemp);
+            renderizarPreguntasTemporales();
+        }
+
+        function renderizarPreguntasTemporales() {
+            const contenedor = document.getElementById("lista-preguntas-temporales");
+            if (!contenedor) return;
+            contenedor.innerHTML = "";
+            
+            preguntasTemporalesMision.forEach((p, index) => {
+                const esTexto = p.tipo_respuesta === 'texto';
+                const badge = esTexto 
+                    ? `<span class="text-[9px] bg-blue-500/10 text-blue-400 border border-blue-500/25 px-1 rounded font-black font-mono">✍️ TEXTO</span>` 
+                    : `<span class="text-[9px] bg-amber-500/10 text-amber-400 border border-amber-500/25 px-1 rounded font-black font-mono">⭐ ESTRELLAS</span>`;
+
+                contenedor.innerHTML += `
+                    <div class="flex justify-between items-center bg-panterInput border border-panterBorder p-2 rounded gap-2 text-xs animate-fade-in">
+                        <div class="flex items-center gap-1.5 truncate max-w-[180px]">
+                            ${badge}
+                            <p class="truncate text-gray-300" title="${p.pregunta_texto}">${index + 1}. ${p.pregunta_texto}</p>
+                        </div>
+                        <button type="button" onclick="eliminarPreguntaTemporal(${p.id_temp})" class="text-red-400 bg-red-500/5 px-1.5 py-0.5 rounded border border-red-500/10 hover:bg-red-600 hover:text-white transition-all cursor-pointer">✕</button>
+                    </div>`;
+            });
+        }
+
+        async function guardarMision(e) {
+            e.preventDefault();
+            const tipo = document.getElementById("mision-tipo").value;
+
+            if (tipo === "encuesta" && preguntasTemporalesMision.length === 0) {
+                Swal.fire({ icon: 'warning', title: 'Cuestionario Vacío', text: 'Debes añadir al menos una pregunta al Pool para guardar la encuesta.', confirmButtonColor: '#dc2626', background: '#262626', color: '#fff' });
+                return;
+            }
+
+            const fechaSeleccionada = document.getElementById("mision-fecha-inicio").value;
+            const diaSemanaCalculado = new Date(fechaSeleccionada + 'T00:00:00').getDay();
+
+            const payload = {
+                titulo: document.getElementById("mision-titulo").value.trim(),
+                tipo: tipo,
+                dia_semana: diaSemanaCalculado,
+                fecha_inicio: fechaSeleccionada,
+                es_repetible: document.getElementById("mision-repetible").checked,
+                recompensa_minutos: document.getElementById("mision-minutos").value,
+                url_enlace: tipo === "enlace" ? document.getElementById("mision-url").value : "",
+                preguntas: tipo === "encuesta" ? preguntasTemporalesMision : null 
+            };
+
+            try {
+                Swal.fire({ title: 'Sincronizando Daylist...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+
+                const r = await fetch('/api/manager/misiones', { 
+                    method: 'POST', 
+                    headers: { 'Content-Type': 'application/json' }, 
+                    body: JSON.stringify(payload) 
+                });
+                
+                const responseData = await r.json();
+
+                if (r.ok && responseData.success) { 
+                    Swal.fire({ icon: 'success', title: '¡Misión Sincronizada!', text: 'La actividad y su cuestionario han sido consolidados en Supabase.', confirmButtonColor: '#10b981', background: '#262626', color: '#fff' });
+                    
+                    // ✅ RESET REACTIVO TOTAL
+                    document.getElementById("form-mision").reset(); 
+                    preguntasTemporalesMision = []; 
+                    renderizarPreguntasTemporales();
+                    
+                    toggleFormulariosAdaptativos(); 
+                    cargarMisiones(); 
+                } else {
+                    throw new Error(responseData.error || "Fallo en la inserción.");
+                }
+            } catch (err) {
+                Swal.fire({ icon: 'error', title: 'Error de Sincronización', text: err.message, confirmButtonColor: '#dc2626', background: '#262626', color: '#fff' });
+            }
+        }
+
+        function cambiarSeccion(idSeccion) {
+            document.querySelectorAll('.seccion-contenido').forEach(sec => {
+                sec.classList.add('hidden'); sec.classList.remove('flex');
+            });
+            const seccionObjetivo = document.getElementById(idSeccion);
+            if (idSeccion === 'sec-publicar') {
+                seccionObjetivo.classList.remove('hidden'); seccionObjetivo.classList.add('flex');
+            } else {
+                seccionObjetivo.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('activo'); btn.classList.add('text-gray-400'); btn.classList.remove('text-white');
+                const svg = btn.querySelector('svg');
+                if (svg && btn.id !== 'btn-sec-inicio') { svg.classList.remove('text-white'); svg.classList.add('text-gray-500'); }
+            });
+
+            const btnActivo = document.getElementById(`btn-${idSeccion}`);
+            if (btnActivo) {
+                btnActivo.classList.add('activo'); btnActivo.classList.remove('text-gray-400');
+                const svgActivo = btnActivo.querySelector('svg');
+                if (svgActivo && btnActivo.id !== 'btn-sec-inicio') { svgActivo.classList.remove('text-gray-500'); svgActivo.classList.add('text-white'); }
+            }
+
+            if(window.innerWidth < 768) { toggleMenu(); }
+
+            if (idSeccion === 'sec-registros') { cargarRegistrosUsuarios(); }
+        }
+
+        async function cargarNoticias() {
+            const tbody = document.getElementById("tabla-noticias-body");
+            const dashCount = document.getElementById("dash-noticias-count");
+            if(!tbody) return;
+            try {
+                const r = await fetch('/api/manager/noticias');
+                const d = await r.json();
+                tbody.innerHTML = "";
+
+                if(dashCount) dashCount.innerText = d.noticias ? d.noticias.length : 0;
+                if(!d.noticias || d.noticias.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center font-bold text-gray-500 uppercase text-xs">No hay noticias registradas.</td></tr>`;
+                    return;
+                }
+
+                d.noticias.forEach(n => {
+                    let imgBadge = (n.imagen_url && n.imagen_url.trim() !== "") ? `<a href="${n.imagen_url}" target="_blank" class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500 hover:text-white transition-all">Ver Banner</a>` : `<span class="text-gray-500 font-mono text-xs">Sin imagen</span>`;
+                    let linkBadge = (n.categoria && n.categoria.trim() !== "") ? `<a href="${n.categoria}" target="_blank" class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20 hover:bg-blue-500 hover:text-white transition-all">Destino</a>` : `<span class="text-gray-500 font-mono text-xs">Sin enlace</span>`;
+                    let inicioTxt = n.fecha_inicio ? new Date(n.fecha_inicio).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : "Inmediato";
+                    let finTxt = n.fecha_fin ? new Date(n.fecha_fin).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : "Indefinido";
+                    
+                    tbody.innerHTML += `
+                        <tr class="hover:bg-panterBlack/40 transition-all border-b border-panterBorder">
+                            <td class="py-3 px-4 font-bold text-white uppercase text-xs tracking-wide">${n.titulo || "SIN TÍTULO"}</td>
+                            <td class="py-3 px-4 text-xs text-gray-300 truncate max-w-[180px]">${n.contenido || "Sin descripción"}</td>
+                            <td class="py-3 px-4"><div class="flex flex-col gap-1.5">${imgBadge}${linkBadge}</div></td>
+                            <td class="py-3 px-4 font-mono text-[11px] leading-relaxed">
+                                <span class="text-gray-400">Inicio:</span> <span class="text-amber-400 font-bold">${inicioTxt}</span><br>
+                                <span class="text-gray-400">Fin:</span> <span class="text-red-400 font-bold">${finTxt}</span>
+                            </td>
+                            <td class="py-3 px-4 text-right">
+                                <button onclick="eliminarNoticia(${n.id})" class="text-red-400 hover:text-red-300 font-black text-xs uppercase bg-red-500/10 px-2.5 py-1 rounded-lg border border-red-500/20 transition-all hover:bg-red-600 hover:text-white cursor-pointer">Quitar</button>
+                            </td>
+                        </tr>`;
+                });
+            } catch(e) { console.error(e); }
+        }
+
+        async function guardarNoticia(e) {
+            e.preventDefault();
+            try {
+                const payload = {
+                    titulo: document.getElementById("noticia-title").value,
+                    contenido: document.getElementById("noticia-description").value,
+                    imagen_url: document.getElementById("noticia-image").value,
+                    categoria: document.getElementById("noticia-link").value,
+                    activa: true,
+                    fecha_inicio: document.getElementById("noticia-fecha-inicio").value ? new Date(document.getElementById("noticia-fecha-inicio").value).toISOString() : null,
+                    fecha_fin: document.getElementById("noticia-fecha-fin").value ? new Date(document.getElementById("noticia-fecha-fin").value).toISOString() : null
+                };
+                Swal.showLoading();
+                const r = await fetch('/api/manager/noticias', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                if (r.ok) { Swal.fire({ icon: 'success', title: '¡Noticia Sincronizada!', confirmButtonColor: '#dc2626', background: '#262626', color: '#fff' }); document.getElementById("form-noticia").reset(); cargarNoticias(); }
+            } catch (error) { console.error(error); }
+        }
+
+        async function eliminarNoticia(id) {
+            const r = await fetch(`/api/manager/noticias/${id}`, { method: 'DELETE' });
+            if(r.ok) cargarNoticias();
+        }
+
+        async function cargarMisiones() {
+            const tbody = document.getElementById("tabla-misiones-body");
+            const dashCount = document.getElementById("dash-misiones-count");
+            const dashPreguntas = document.getElementById("dash-preguntas-count");
+            if (!tbody) return;
+            try {
+                const r = await fetch('/api/manager/misiones');
+                const d = await r.json();
+                tbody.innerHTML = "";
+
+                if (!d.misiones || d.misiones.length === 0) {
+                    if(dashCount) dashCount.innerText = "0";
+                    if(dashPreguntas) dashPreguntas.innerText = "0";
+                    tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center font-bold text-gray-500 uppercase text-xs">No hay misiones programadas.</td></tr>`;
+                    return;
+                }
+
+                const hoy = new Date();
+                hoy.setHours(0, 0, 0, 0);
+                let misionesMostradas = 0;
+                let totalPreguntasAlmacenadas = 0;
+
+                d.misiones.forEach(m => {
+                    if (!m.es_repetible && m.fecha_inicio) {
+                        const fechaMision = new Date(m.fecha_inicio.split('T')[0] + 'T00:00:00');
+                        if (fechaMision < hoy) return;
+                    }
+                    if (m.activa === false) return; 
+
+                    misionesMostradas++;
+                    const min = Math.floor(m.recompensa_segundos / 60);
+                  
+                    const preguntasEncuesta = m.encuestas?.preguntas;
+                    if (m.tipo === 'encuesta' && Array.isArray(preguntasEncuesta)) {
+                        totalPreguntasAlmacenadas += preguntasEncuesta.length;
+                    }
+
+                    const badgeRotacion = m.es_repetible ? `<span class="px-2 py-0.5 rounded text-[10px] font-black bg-purple-500/10 text-purple-400 border border-purple-500/20">Semanal</span>` : `<span class="px-2 py-0.5 rounded text-[10px] font-black bg-amber-500/10 text-amber-400 border border-amber-500/20">Única</span>`;
+                    const fechaTxt = m.fecha_inicio ? `<br><span class="text-[10px] text-gray-400 font-mono">${m.fecha_inicio.split('T')[0]}</span>` : '';
+
+                    let tipoTextoCompleto = m.tipo;
+                    if (m.tipo === 'encuesta' && Array.isArray(preguntasEncuesta)) {
+                        tipoTextoCompleto += ` (${preguntasEncuesta.length} Preg.)`;
+                    }
+
+                    tbody.innerHTML += `
+                        <tr class="hover:bg-panterBlack/40 transition-all border-b border-panterBorder">
+                            <td class="py-3 px-4 font-bold text-xs text-white">${diasSemana[m.dia_semana]} ${fechaTxt}</td>
+                            <td class="py-3 px-4 font-black text-gray-200 uppercase text-xs tracking-wide">${m.titulo}</td>
+                            <td class="py-3 px-4 font-bold uppercase text-[11px] text-gray-400">${tipoTextoCompleto}</td>
+                            <td class="py-3 px-4 font-mono font-black text-emerald-400 text-xs">+${min} MIN</td>
+                            <td class="py-3 px-4">${badgeRotacion}</td>
+                            <td class="py-3 px-4 text-right">
+                                <button onclick="comprobarYEliminarMision(${m.id})" class="text-red-400 font-black text-xs uppercase bg-red-500/10 px-2.5 py-1 rounded-lg border border-red-500/20 transition-all hover:bg-red-600 hover:text-white">Eliminar</button>
+                            </td>
+                        </tr>`;
+                });
+
+                if(dashCount) dashCount.innerText = misionesMostradas;
+                if(dashPreguntas) dashPreguntas.innerText = totalPreguntasAlmacenadas;
+            } catch(e) { console.error(e); }
+        }
+
+        async function comprobarYEliminarMision(id) {
+            Swal.fire({ title: '¿Estás seguro?', text: 'Se eliminará la Daylist y todo su cuestionario asociado.', icon: 'warning', showCancelButton: true, confirmButtonColor: '#dc2626', cancelButtonColor: '#1a1a1a', confirmButtonText: 'Sí, eliminar', background: '#262626', color: '#fff' }).then(async (result) => {
+                if (result.isConfirmed) {
+                    const r = await fetch(`/api/manager/misiones/${id}`, { method: 'DELETE' });
+                    if (r.ok) { cargarMisiones(); }
+                }
+            });
+        }
+
+        async function cargarStorageStats() {
+            try {
+                const r = await fetch('/api/manager/storage-stats');
+                const d = await r.json();
+                if (!d.success) return;
+
+                const s = d.stats;
+                const countEl = document.getElementById('dash-storage-count');
+                const barEl = document.getElementById('dash-storage-bar');
+                const fotosEl = document.getElementById('dash-storage-fotos');
+                const encEl = document.getElementById('dash-storage-enc');
+                const descStorage = document.getElementById('desc-storage-usado');
+
+                if (countEl) countEl.innerText = s.total_mb + ' MB';
+                if (barEl) {
+                    barEl.style.width = s.porcentaje_usado + '%';
+                    if (s.porcentaje_usado > 80) {
+                        barEl.className = 'bg-red-500 h-1.5 rounded-full transition-all';
+                    } else if (s.porcentaje_usado > 50) {
+                        barEl.className = 'bg-amber-500 h-1.5 rounded-full transition-all';
+                    } else {
+                        barEl.className = 'bg-emerald-500 h-1.5 rounded-full transition-all';
+                    }
+                }
+
+                const total = parseFloat(s.total_mb) || 1;
+                const fotosPct = ((parseFloat(s.fotos_mb) / total) * 100).toFixed(1);
+                const encPct = ((parseFloat(s.encuestas_mb) / total) * 100).toFixed(1);
+                if (fotosEl) fotosEl.innerText = fotosPct + '%';
+                if (encEl) encEl.innerText = encPct + '%';
+                if (descStorage) descStorage.innerText = s.total_mb + ' MB';
+            } catch(e) { console.error('Error storage stats:', e); }
+        }
+
+        async function cargarMisionesDescarga(tipo) {
+            try {
+                const r = await fetch('/api/manager/misiones');
+                const d = await r.json();
+                if (!d.success) return;
+
+                const misionesFiltradas = d.misiones.filter(m => {
+                    if (m.tipo !== tipo) return false;
+                    if (tipo === 'encuesta' && m.encuestas && m.encuestas.activa === false) return false;
+                    return true;
+                });
+                misionesDescargaActuales = misionesFiltradas;
+                const contenedor = document.getElementById('descarga-lista-misiones');
+                const grid = document.getElementById('descarga-grid-misiones');
+                const titulo = document.getElementById('descarga-titulo-seccion');
+                const fotosGrid = document.getElementById('descarga-fotos-grid');
+                const buscarInput = document.getElementById('descarga-buscar-misiones');
+                const fechaDesde = document.getElementById('descarga-fecha-desde');
+                const fechaHasta = document.getElementById('descarga-fecha-hasta');
+                if (buscarInput) buscarInput.value = '';
+                if (fechaDesde) fechaDesde.value = '';
+                if (fechaHasta) fechaHasta.value = '';
+
+                contenedor.classList.remove('hidden');
+                fotosGrid.classList.add('hidden');
+
+                if (tipo === 'encuesta') {
+                    titulo.innerHTML = '<svg class="w-4 h-4 inline mr-1 text-purple-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"></path></svg> Encuestas Disponibles';
+                } else {
+                    titulo.innerHTML = '<svg class="w-4 h-4 inline mr-1 text-blue-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M2.25 15.75V18A2.25 2.25 0 004.5 20.25h15A2.25 2.25 0 0021.75 18v-2.25M2.25 15.75V3.375A2.25 2.25 0 014.5 1.125h15A2.25 2.25 0 0121.75 3.375v12.375"></path></svg> Misiones de Fotos';
+                }
+
+                grid.innerHTML = '';
+
+                if (misionesFiltradas.length === 0) {
+                    grid.innerHTML = '<p class="text-gray-500 text-sm font-bold col-span-full">No hay misiones de este tipo creadas aún.</p>';
+                    return;
+                }
+
+                misionesFiltradas.forEach(m => {
+                    const fechaRaw = m.fecha_inicio ? m.fecha_inicio.split('T')[0] : null;
+                    const fechaStr = fechaRaw ? new Date(fechaRaw + 'T00:00:00').toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Sin fecha';
+
+                    const card = document.createElement('div');
+                    card.className = 'bg-panterBlack border border-panterBorder rounded-xl p-4 hover:border-panterRed/50 transition-all';
+
+                    const nombreEncuesta = m.encuestas?.nombre_encuesta || m.titulo;
+
+                    let accion = '';
+                    if (tipo === 'encuesta' && m.encuesta_id) {
+                        accion = `
+                        <div class="flex gap-2 mt-3">
+                            <button onclick="descargarEncuestaCSV('${m.encuesta_id}', '${nombreEncuesta.replace(/'/g, "\\'")}')" class="flex-1 bg-purple-600 hover:bg-purple-500 text-white font-black uppercase text-xs py-2.5 rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"></path></svg>
+                                CSV
+                            </button>
+                            <button onclick="eliminarEncuesta('${m.encuesta_id}', '${nombreEncuesta.replace(/'/g, "\\'")}')" class="bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white font-black uppercase text-xs py-2.5 px-3 rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 border border-red-500/20">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path></svg>
+                            </button>
+                        </div>`;
+                    } else if (tipo === 'foto') {
+                        accion = `<button onclick="cargarFotosMision('${m.id}', '${m.titulo.replace(/'/g, "\\'")}')" class="w-full mt-3 bg-blue-600 hover:bg-blue-500 text-white font-black uppercase text-xs py-2.5 rounded-lg transition-all cursor-pointer flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M2.25 15.75V18A2.25 2.25 0 004.5 20.25h15A2.25 2.25 0 0021.75 18v-2.25M2.25 15.75V3.375A2.25 2.25 0 014.5 1.125h15A2.25 2.25 0 0121.75 3.375v12.375"></path></svg>
+                            Ver Fotos
+                        </button>`;
+                    }
+
+                    card.innerHTML = `
+                        <p class="text-xs font-black uppercase tracking-wider text-gray-400">${fechaStr}</p>
+                        <p class="text-sm font-bold text-white mt-1 truncate">${m.titulo}</p>
+                        <p class="text-[11px] text-gray-500 mt-0.5 font-bold uppercase">${nombreEncuesta}</p>
+                        ${accion}
+                    `;
+                    grid.appendChild(card);
+                });
+
+                contenedor.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } catch(e) { console.error(e); }
+        }
+
+        async function descargarEncuestaCSV(encuestaId, titulo) {
+            try {
+                const r = await fetch(`/api/manager/exportar-encuesta/${encuestaId}`);
+                const blob = await r.blob();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `encuesta_${titulo.replace(/\s+/g, '_')}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            } catch(e) {
+                Swal.fire({ icon: 'error', title: 'Error', text: 'No se pudo descargar el archivo.', background: '#262626', color: '#fff' });
+            }
+        }
+
+        async function cargarFotosMision(misionId, titulo) {
+            try {
+                const r = await fetch(`/api/manager/fotos/${misionId}`);
+                const d = await r.json();
+
+                if (!d.success) {
+                    Swal.fire({ icon: 'info', title: 'Sin fotos', text: 'Esta misión no tiene fotos registradas aún.', background: '#262626', color: '#fff' });
+                    return;
+                }
+
+                fotosDescargaActuales = d.fotos || [];
+                misionFotosActualId = misionId;
+                document.getElementById('descarga-lista-misiones').classList.add('hidden');
+                const fotosGrid = document.getElementById('descarga-fotos-grid');
+                fotosGrid.classList.remove('hidden');
+                document.getElementById('descarga-fotos-titulo').innerText = `Fotos: ${titulo}`;
+                const container = document.getElementById('descarga-fotos-container');
+                const buscarFotos = document.getElementById('descarga-buscar-fotos');
+                if (buscarFotos) buscarFotos.value = '';
+                container.innerHTML = '';
+
+                if (d.fotos.length === 0) {
+                    container.innerHTML = '<p class="text-gray-500 text-sm font-bold col-span-full">No hay fotos registradas para esta misión.</p>';
+                    return;
+                }
+
+                d.fotos.forEach(f => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-panterBlack border border-panterBorder rounded-xl overflow-hidden group hover:border-blue-500/60 transition-all';
+                    card.innerHTML = `
+                        <div class="aspect-square bg-panterSidebar overflow-hidden flex items-center justify-center relative">
+                            <img src="${f.foto_url_cloud}" alt="Foto" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                            <div class="hidden items-center justify-center w-full h-full text-gray-600">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M2.25 15.75V18A2.25 2.25 0 004.5 20.25h15A2.25 2.25 0 0021.75 18v-2.25M2.25 15.75V3.375A2.25 2.25 0 014.5 1.125h15A2.25 2.25 0 0121.75 3.375v12.375"></path></svg>
+                            </div>
+                            <button onclick="event.stopPropagation(); eliminarFoto('${f.user_id}', '${misionId}', '${f.fecha_completado}')" class="absolute top-1.5 right-1.5 z-20 bg-red-600 hover:bg-red-500 text-white p-1.5 rounded-lg transition-all cursor-pointer opacity-0 group-hover:opacity-100 shadow-lg" title="Eliminar foto">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path></svg>
+                            </button>
+                            <div class="absolute inset-0 z-10 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                                <a href="${f.foto_url_cloud}" download onclick="event.stopPropagation()" class="pointer-events-auto bg-white/20 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-xs font-black uppercase flex items-center gap-1.5 hover:bg-white/30 transition-all">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"></path></svg>
+                                    Descargar
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-2.5">
+                            <p class="text-[11px] text-gray-400 font-bold truncate">${f.user_id}</p>
+                            <p class="text-[10px] text-gray-500 mt-0.5">${new Date(f.fecha_completado).toLocaleString('es-ES')}</p>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch(e) {
+                console.error(e);
+                Swal.fire({ icon: 'error', title: 'Error', text: 'No se pudieron cargar las fotos.', background: '#262626', color: '#fff' });
+            }
+        }
+
+        function volverListaMisiones() {
+            document.getElementById('descarga-fotos-grid').classList.add('hidden');
+            document.getElementById('descarga-lista-misiones').classList.remove('hidden');
+        }
+
+        function filtrarMisionesDescarga() {
+            const grid = document.getElementById('descarga-grid-misiones');
+            const busqueda = (document.getElementById('descarga-buscar-misiones')?.value || '').toLowerCase().trim();
+            const desde = document.getElementById('descarga-fecha-desde')?.value || '';
+            const hasta = document.getElementById('descarga-fecha-hasta')?.value || '';
+            grid.innerHTML = '';
+
+            const resultado = misionesDescargaActuales.filter(m => {
+                const nombre = (m.encuestas?.nombre_encuesta || m.titulo || '').toLowerCase();
+                const fecha = (m.fecha_inicio || '').split('T')[0];
+                const coincideBusqueda = !busqueda || nombre.includes(busqueda) || fecha.includes(busqueda) || m.tipo.includes(busqueda);
+                const coincideDesde = !desde || fecha >= desde;
+                const coincideHasta = !hasta || fecha <= hasta;
+                return coincideBusqueda && coincideDesde && coincideHasta;
+            });
+
+            if (resultado.length === 0) {
+                grid.innerHTML = '<p class="text-gray-500 text-sm font-bold col-span-full">No se encontraron resultados.</p>';
+                return;
+            }
+
+            resultado.forEach(m => {
+                const fechaRaw = m.fecha_inicio ? m.fecha_inicio.split('T')[0] : null;
+                const fechaStr = fechaRaw ? new Date(fechaRaw + 'T00:00:00').toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Sin fecha';
+                const nombreEncuesta = m.encuestas?.nombre_encuesta || m.titulo;
+
+                const card = document.createElement('div');
+                card.className = 'bg-panterBlack border border-panterBorder rounded-xl p-4 hover:border-panterRed/50 transition-all';
+
+                let accion = '';
+                if (m.tipo === 'encuesta' && m.encuesta_id) {
+                    accion = `
+                    <div class="flex gap-2 mt-3">
+                        <button onclick="descargarEncuestaCSV('${m.encuesta_id}', '${nombreEncuesta.replace(/'/g, "\\'")}')" class="flex-1 bg-purple-600 hover:bg-purple-500 text-white font-black uppercase text-xs py-2.5 rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"></path></svg>
+                            CSV
+                        </button>
+                        <button onclick="eliminarEncuesta('${m.encuesta_id}', '${nombreEncuesta.replace(/'/g, "\\'")}')" class="bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white font-black uppercase text-xs py-2.5 px-3 rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 border border-red-500/20">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path></svg>
+                        </button>
+                    </div>`;
+                } else if (m.tipo === 'foto') {
+                    accion = `<button onclick="cargarFotosMision('${m.id}', '${m.titulo.replace(/'/g, "\\'")}')" class="w-full mt-3 bg-blue-600 hover:bg-blue-500 text-white font-black uppercase text-xs py-2.5 rounded-lg transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M2.25 15.75V18A2.25 2.25 0 004.5 20.25h15A2.25 2.25 0 0021.75 18v-2.25M2.25 15.75V3.375A2.25 2.25 0 014.5 1.125h15A2.25 2.25 0 0121.75 3.375v12.375"></path></svg>
+                        Ver Fotos
+                    </button>`;
+                }
+
+                card.innerHTML = `
+                    <p class="text-xs font-black uppercase tracking-wider text-gray-400">${fechaStr}</p>
+                    <p class="text-sm font-bold text-white mt-1 truncate">${m.titulo}</p>
+                    <p class="text-[11px] text-gray-500 mt-0.5 font-bold uppercase">${nombreEncuesta}</p>
+                    ${accion}
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function limpiarFiltrosDescarga() {
+            document.getElementById('descarga-buscar-misiones').value = '';
+            document.getElementById('descarga-fecha-desde').value = '';
+            document.getElementById('descarga-fecha-hasta').value = '';
+            filtrarMisionesDescarga();
+        }
+
+        function filtrarFotosDescarga(termino) {
+            const container = document.getElementById('descarga-fotos-container');
+            const busqueda = termino.toLowerCase().trim();
+            container.innerHTML = '';
+
+            const resultado = fotosDescargaActuales.filter(f => {
+                const userId = String(f.user_id || '').toLowerCase();
+                return userId.includes(busqueda);
+            });
+
+            if (resultado.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-sm font-bold col-span-full">No se encontraron fotos.</p>';
+                return;
+            }
+
+            resultado.forEach(f => {
+                const card = document.createElement('div');
+                card.className = 'bg-panterBlack border border-panterBorder rounded-xl overflow-hidden group hover:border-blue-500/60 transition-all';
+                card.innerHTML = `
+                    <div class="aspect-square bg-panterSidebar overflow-hidden flex items-center justify-center relative">
+                        <img src="${f.foto_url_cloud}" alt="Foto" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="hidden items-center justify-center w-full h-full text-gray-600">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M2.25 15.75V18A2.25 2.25 0 004.5 20.25h15A2.25 2.25 0 0021.75 18v-2.25M2.25 15.75V3.375A2.25 2.25 0 014.5 1.125h15A2.25 2.25 0 0121.75 3.375v12.375"></path></svg>
+                        </div>
+                        <button onclick="event.stopPropagation(); eliminarFoto('${f.user_id}', '${misionFotosActualId}', '${f.fecha_completado}')" class="absolute top-1.5 right-1.5 z-20 bg-red-600 hover:bg-red-500 text-white p-1.5 rounded-lg transition-all cursor-pointer opacity-0 group-hover:opacity-100 shadow-lg" title="Eliminar foto">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path></svg>
+                        </button>
+                        <div class="absolute inset-0 z-10 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                            <a href="${f.foto_url_cloud}" download onclick="event.stopPropagation()" class="pointer-events-auto bg-white/20 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-xs font-black uppercase flex items-center gap-1.5 hover:bg-white/30 transition-all">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"></path></svg>
+                                Descargar
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-2.5">
+                        <p class="text-[11px] text-gray-400 font-bold truncate">${f.user_id}</p>
+                        <p class="text-[10px] text-gray-500 mt-0.5">${new Date(f.fecha_completado).toLocaleString('es-ES')}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function eliminarFoto(userId, misionId, fecha) {
+            Swal.fire({
+                title: 'Eliminar foto',
+                text: `Se eliminará la foto del usuario ${userId}. Esta acción no se puede deshacer.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc2626',
+                cancelButtonColor: '#1a1a1a',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar',
+                background: '#262626',
+                color: '#fff'
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    try {
+                        const fechaLimpia = fecha.split('T')[0];
+                        const r = await fetch(`/api/manager/foto/${userId}/${misionId}/${fechaLimpia}`, { method: 'DELETE' });
+                        const d = await r.json();
+
+                        if (d.success) {
+                            Swal.fire({ icon: 'success', title: 'Eliminada', text: 'La foto fue eliminada correctamente.', background: '#262626', color: '#fff', timer: 1500, showConfirmButton: false });
+                            fotosDescargaActuales = fotosDescargaActuales.filter(f => !(String(f.user_id) === String(userId) && f.fecha_completado === fecha));
+                            filtrarFotosDescarga(document.getElementById('descarga-buscar-fotos')?.value || '');
+                            cargarStorageStats();
+                        } else {
+                            Swal.fire({ icon: 'error', title: 'Error', text: d.error || 'No se pudo eliminar.', background: '#262626', color: '#fff' });
+                        }
+                    } catch(e) {
+                        Swal.fire({ icon: 'error', title: 'Error', text: 'Error de conexión.', background: '#262626', color: '#fff' });
+                    }
+                }
+            });
+        }
+
+        function eliminarEncuesta(encuestaId, nombre) {
+            Swal.fire({
+                title: 'Eliminar encuesta',
+                text: `Se eliminará la encuesta "${nombre}". Si tiene misiones activas solo se desactivará.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc2626',
+                cancelButtonColor: '#1a1a1a',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar',
+                background: '#262626',
+                color: '#fff'
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    try {
+                        const r = await fetch(`/api/manager/encuestas/${encuestaId}`, { method: 'DELETE' });
+                        const d = await r.json();
+
+                        if (d.success) {
+                            const msg = d.status === 'archived' ? 'Encuesta desactivada.' : 'Encuesta eliminada.';
+                            Swal.fire({ icon: 'success', title: 'Listo', text: msg, background: '#262626', color: '#fff', timer: 1500, showConfirmButton: false });
+                            misionesDescargaActuales = misionesDescargaActuales.filter(m => String(m.encuesta_id) !== String(encuestaId));
+                            filtrarMisionesDescarga();
+                        } else {
+                            Swal.fire({ icon: 'error', title: 'Error', text: d.error || 'No se pudo eliminar.', background: '#262626', color: '#fff' });
+                        }
+                    } catch(e) {
+                        Swal.fire({ icon: 'error', title: 'Error', text: 'Error de conexión.', background: '#262626', color: '#fff' });
+                    }
+                }
+            });
+        }
+
+        async function cargarPCStats() {
+            try {
+                const r = await fetch('/api/manager/pc-stats');
+                const d = await r.json();
+                if (!d.success) return;
+
+                const elEnUso = document.getElementById('dash-pc-enuso');
+                const elLibre = document.getElementById('dash-pc-libre');
+                const elApagada = document.getElementById('dash-pc-apagada');
+                const elMant = document.getElementById('dash-pc-mant');
+
+                if (elEnUso) elEnUso.innerText = d.enUso;
+                if (elLibre) elLibre.innerText = d.libre;
+                if (elApagada) elApagada.innerText = d.apagada;
+                if (elMant) elMant.innerText = d.mantenimiento;
+            } catch(e) { console.error('Error PC stats:', e); }
+        }
+
+        async function cargarRegistrosUsuarios() {
+            const tbody = document.getElementById('tabla-registros-body');
+            if (!tbody) return;
+            try {
+                const r = await fetch('/api/manager/registros-usuarios');
+                const d = await r.json();
+                tbody.innerHTML = '';
+
+                if (!d.registros || d.registros.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="10" class="py-8 text-center font-bold text-gray-500 uppercase text-xs">No hay registros de usuarios aún.</td></tr>';
+                    return;
+                }
+
+                d.registros.forEach(reg => {
+                    const fecha = reg.fecha_registro ? new Date(reg.fecha_registro).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '-';
+                    const fechaNac = reg.fecha_nacimiento ? new Date(reg.fecha_nacimiento + 'T00:00:00').toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '-';
+                    const badgeMenor = reg.es_menor ? '<span class="px-2 py-0.5 rounded text-[10px] font-black bg-amber-500/10 text-amber-400 border border-amber-500/20">SI</span>' : '<span class="text-gray-500 font-mono text-xs">No</span>';
+                    const repNombre = reg.representante_nombre ? `${reg.representante_nombre} ${reg.representante_apellido}` : '-';
+                    tbody.innerHTML += `
+                        <tr class="hover:bg-panterBlack/40 transition-all border-b border-panterBorder">
+                            <td class="py-3 px-4 font-bold text-white uppercase text-xs">${reg.nombre_completo || '-'}</td>
+                            <td class="py-3 px-4 text-xs text-gray-300 font-mono">${reg.telefono || '-'}</td>
+                            <td class="py-3 px-4 text-xs text-gray-300">${reg.correo || '-'}</td>
+                            <td class="py-3 px-4 text-xs text-gray-300 font-mono">${fechaNac}</td>
+                            <td class="py-3 px-4 text-xs text-gray-300 font-mono">${fecha}</td>
+                            <td class="py-3 px-4">${badgeMenor}</td>
+                            <td class="py-3 px-4 text-xs text-gray-300">${repNombre}</td>
+                            <td class="py-3 px-4 text-xs text-gray-300 font-mono">${reg.representante_telefono || '-'}</td>
+                            <td class="py-3 px-4 text-xs text-gray-300">${reg.representante_email || '-'}</td>
+                            <td class="py-3 px-4 text-xs text-gray-400 truncate max-w-[120px]" title="${reg.notas || ''}">${reg.notas || '-'}</td>
+                        </tr>`;
+                });
+            } catch(e) { console.error('Error registros:', e); }
+        }
+
+        function descargarRegistrosCSV() {
+            window.location.href = '/api/manager/registros-usuarios/csv';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Arena Panter - Panel de Control</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0f19;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;color:#fff;display:flex;align-items:center;justify-content:center}
+.bg{position:fixed;inset:0;pointer-events:none;opacity:.2}
+.wrap{position:relative;z-index:1;width:100%;max-width:440px;padding:20px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.fi{animation:fadeUp .4s ease-out both}
+@keyframes glowG{0%,100%{box-shadow:0 0 8px rgba(16,185,129,.25)}50%{box-shadow:0 0 20px rgba(16,185,129,.5)}}
+@keyframes glowR{0%,100%{box-shadow:0 0 6px rgba(220,38,38,.15)}50%{box-shadow:0 0 14px rgba(220,38,38,.35)}}
+.card{background:rgba(17,24,39,.85);border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:20px 22px;margin-bottom:12px;transition:border-color .3s;backdrop-filter:blur(10px)}
+.card:hover{border-color:rgba(220,38,38,.25)}
+.card.on{animation:glowG 2.5s ease-in-out infinite}
+.card.off{animation:glowR 2.5s ease-in-out infinite}
+.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;transition:all .3s}
+.dot.on{background:#10b981;box-shadow:0 0 10px rgba(16,185,129,.8)}
+.dot.off{background:#ef4444;box-shadow:0 0 8px rgba(239,68,68,.4)}
+.tog{width:56px;height:28px;border-radius:14px;cursor:pointer;transition:all .35s cubic-bezier(.25,.46,.45,.94);border:2px solid transparent;position:relative;flex-shrink:0}
+.tog.off{background:#1f2937;border-color:#374151}
+.tog.on{background:#065f46;border-color:#10b981}
+.tog .k{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#6b7280;transition:all .35s cubic-bezier(.68,-.55,.265,1.55);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tog.on .k{left:30px;background:#10b981;box-shadow:0 0 10px rgba(16,185,129,.6)}
+.footer{text-align:center;margin-top:14px;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#374151}
+.titlebar{display:none;-webkit-app-region:drag;position:fixed;top:0;left:0;right:0;height:32px;z-index:999;background:#0b0f19;border-bottom:1px solid rgba(255,255,255,.05)}
+body.electron .titlebar{display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.titlebar .tb-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#6b7280;pointer-events:none}
+.tb-btns{display:flex;gap:2px;-webkit-app-region:no-drag}
+.tb-btn{width:36px;height:28px;display:flex;align-items:center;justify-content:center;border:none;background:transparent;color:#6b7280;cursor:pointer;font-size:14px;border-radius:4px;transition:all .15s}
+.tb-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.tb-btn.close:hover{background:#dc2626;color:#fff}
+body.electron .wrap{padding-top:44px}
+</style>
+</head>
+<body>
+<div class="titlebar">
+  <span class="tb-title">Arena Panter</span>
+  <div class="tb-btns">
+    <button class="tb-btn" id="btnMin" title="Minimizar">&#9472;</button>
+    <button class="tb-btn close" id="btnClose" title="Cerrar">&#10005;</button>
+  </div>
+</div>
+<div class="bg"></div>
+<div class="wrap">
+  <div class="text-center fi" style="margin-bottom:20px;animation-delay:.1s">
+    <h1 style="font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:2px">Panel de Control</h1>
+    <p style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:#6b7280;margin-top:3px">Arena Panter <span style="color:#dc2626">Center</span></p>
+  </div>
+  <div id="cards"></div>
+  <div class="footer">Centro de Mando v1.0</div>
+</div>
+<script>
+var E = {};
+var isElec = typeof window.api !== 'undefined';
+
+if (isElec) {
+  document.body.classList.add('electron');
+  document.getElementById('btnMin').onclick = function() { window.api.minimizarApp(); };
+  document.getElementById('btnClose').onclick = function() { window.api.cerrarApp(); };
+}
+
+function iconSvg(key, on) {
+  var c = on ? '#10b981' : '#6b7280';
+  if (key === 'clientes') {
+    return '<svg width="22" height="22" fill="none" stroke="' + c + '" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>';
+  }
+  return '<svg width="22" height="22" fill="none" stroke="' + c + '" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h17.25c.621 0 1.125-.504 1.125-1.125V4.875c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125z"/></svg>';
+}
+
+function render(data) {
+  E = data;
+  var container = document.getElementById('cards');
+  var html = '';
+  var descs = {
+    clientes: 'Panel de clientes, registro y misiones',
+    operadores: 'Panel de operadores y monitoreo'
+  };
+
+  for (var key in data) {
+    if (!data.hasOwnProperty(key)) continue;
+    var s = data[key];
+    var on = s.activo;
+
+    var bgColor = on ? 'background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2)' : 'background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)';
+    var statusColor = on ? '#10b981' : '#ef4444';
+    var statusText = on ? 'EN LINEA' : 'APAGADO';
+    var dotClass = on ? 'on' : 'off';
+    var cardClass = on ? 'on' : 'off';
+    var togClass = on ? 'on' : 'off';
+    var portInfo = on ? '<span style="font-size:8px;color:#4b5563;font-family:Consolas,monospace">Puerto ' + s.puerto + '</span>' : '';
+    var desc = descs[key] || '';
+
+    html += '<div class="card fi ' + cardClass + '" style="animation-delay:.15s">';
+    html += '<div style="display:flex;align-items:center;justify-content:space-between">';
+    html += '<div style="display:flex;align-items:center;gap:14px">';
+    html += '<div style="width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;' + bgColor + '">' + iconSvg(key, on) + '</div>';
+    html += '<div>';
+    html += '<div style="font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.5px">' + s.nombre + '</div>';
+    html += '<div style="font-size:9px;font-weight:700;color:#6b7280;margin-top:1px">' + desc + '</div>';
+    html += '<div style="display:flex;align-items:center;gap:6px;margin-top:5px">';
+    html += '<div class="dot ' + dotClass + '"></div>';
+    html += '<span style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:' + statusColor + '">' + statusText + '</span>';
+    html += portInfo;
+    html += '</div></div></div>';
+    html += '<div class="tog ' + togClass + '" onclick="toggle(\'' + key + '\')"><div class="k"></div></div>';
+    html += '</div></div>';
+  }
+
+  container.innerHTML = html;
+}
+
+function toggle(key) {
+  if (isElec) {
+    window.api.toggleServicio(key).then(function() { setTimeout(cargar, 500); });
+  } else {
+    fetch('/api/toggle/' + key, { method: 'POST' })
+      .then(function(r) { return r.json(); })
+      .then(function(d) { setTimeout(cargar, 500); })
+      .catch(function(e) {});
+  }
+}
+
+function cargar() {
+  if (isElec) {
+    window.api.getEstado().then(function(data) { render(data); });
+  } else {
+    fetch('/api/status')
+      .then(function(r) { return r.json(); })
+      .then(function(data) { render(data); })
+      .catch(function(e) {});
+  }
+}
+
+if (isElec) {
+  window.api.onEstadoUpdate(function(data) { render(data); });
+}
+
+cargar();
+if (!isElec) setInterval(cargar, 4000);
+</script>
+</body>
+</html>
